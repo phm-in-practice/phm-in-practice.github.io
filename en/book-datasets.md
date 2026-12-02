@@ -2,7 +2,7 @@
 lang: en
 ref: book-datasets
 permalink: /en/book-datasets/
-title: PHM Datasets and Implementation Topics Covered in the Textbook
+title: PHM Datasets in the Textbook
 ---
 
 | Dataset | Description | PHM Implementation |
@@ -14,8 +14,8 @@ title: PHM Datasets and Implementation Topics Covered in the Textbook
 | FEMTO Bearing | Accelerated bearing life test data under various operating conditions | Feature engineering, fault prognostics |
 | XJTU-SY Bearing | Accelerated bearing life test data under various operating conditions | Feature engineering, fault prognostics |
 | RK4 Rotor Kit | Rotating machinery vibration data under various conditions, including unbalance, misalignment, and bearing faults | Anomaly detection, fault diagnosis |
-| ZeMA Hydraulic System | Multi-sensor data covering different fault types and severity levels of pumps, valves, coolers, and accumulators | Anomaly detection, fault diagnosis |
+| ZeMA Hydraulic System | Multi-sensor data covering different fault types and severity levels of components such as pumps, valves, coolers, and accumulators | Anomaly detection, fault diagnosis |
 | Wafer Transfer Robot | Data on component degradation and system performance of a wafer transfer robot | Fault diagnosis, performance estimation |
 | PMDC Motor | DC motor operating data collected under various load and driving conditions | State and parameter estimation |
-| CMU eVTOL Battery | Battery charge–discharge and degradation data under simulated electric aircraft operating conditions | Fault prognostics (RUL prediction) |
-| NASA C-MAPSS | Simulated multi-sensor run-to-failure data representing turbofan engine performance degradation | Fault prognostics (RUL prediction) |
+| CMU eVTOL Battery | Battery charge–discharge and degradation data under simulated electric aircraft operating conditions | SOC estimation, SOH estimation, fault prognostics |
+| NASA C-MAPSS | Simulated multi-sensor run-to-failure data representing turbofan engine performance degradation | Fault prognostics |
