@@ -787,4 +787,5 @@ softmax 출력으로 바꾼다. d개 입력과 10개 ReLU 은닉노드는 공유
 <p>이러한 개선의 효과를 확인한 뒤에는 부하·주변환경의 변화와 새로운
 결함조건을 포함하는 자료로 평가 범위를 넓혀, 실제 운전에서의 진단성능과
 적용 범위를 검증해야 한다.</p>
+<section style="margin:32px 0;padding:18px 22px;border:1px solid #dce5ed;border-radius:8px"><h3>추가 구현: 전문가 논리 기반 고장진단</h3><p>정상행동모델 잔차를 이용하여 냉각성능 저하와 쿨러 막힘을 판정한 사례로, 실제 임계값을 확인할 수 있는 확대그래프를 제공한다.</p><p><a href="A01_TGLS_expert_logic_ko.html">전문가 논리 진단 및 임계값 확대그림 보기</a></p></section>
 </main></div><footer>PHM in Practice · A.1 TGLS</footer><dialog aria-label="그림 확대"><button aria-label="닫기">×</button><img alt=""></dialog><script>const viewer=document.querySelector('dialog');document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');const show=()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal()};img.addEventListener('click',show);img.addEventListener('keydown',e=>{if(e.key==='Enter')show()})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></body></html>
