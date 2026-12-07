@@ -39,12 +39,8 @@
   flex-wrap: wrap;
   gap: .75rem;
 }
-#dataset-catalog form {
-  margin: 0;
-}
-#dataset-catalog .catalog-actions a {
-  color: inherit;
-}
+#dataset-catalog form { margin: 0; }
+#dataset-catalog .catalog-actions a { color: inherit; }
 #dataset-catalog button {
   padding: .35rem .7rem;
   font: inherit;
@@ -54,38 +50,65 @@
   margin: 0;
   padding: .45rem 1rem;
 }
-#dataset-catalog .catalog-status:empty {
-  display: none;
-}
+#dataset-catalog .catalog-status:empty { display: none; }
 #dataset-catalog .catalog-content {
   overflow: auto;
   min-height: 0;
+  overscroll-behavior: contain;
 }
+
+/* Compact, spreadsheet-like presentation; preserves the existing workbook data and links. */
 #dataset-catalog table {
   width: max-content;
   margin: 0;
   border-spacing: 0;
-  border-collapse: separate;
-  font-size: .9rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  line-height: 1.45;
   text-align: left;
 }
 #dataset-catalog :is(th, td) {
   box-sizing: border-box;
-  min-width: 9rem;
-  max-width: 22rem;
-  padding: .55rem .65rem;
-  border-right: 1px solid #d6e0e6;
-  border-bottom: 1px solid #d6e0e6;
-  vertical-align: top;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  width: 13rem;
+  min-width: 0;
+  max-width: none;
+  padding: 7px 10px;
+  border: 1px solid #d6e0e6;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 #dataset-catalog th {
   position: sticky;
   top: 0;
+  z-index: 2;
   background: #0e6173;
   color: #fff;
+  font-weight: 650;
+  white-space: normal;
 }
-#dataset-catalog tbody tr:nth-child(even) {
-  background: #eef5f8;
+#dataset-catalog tbody tr:nth-child(even) { background: #eef5f8; }
+#dataset-catalog tbody tr:hover { background: #e2f0f4; }
+#dataset-catalog td a { overflow-wrap: break-word; }
+
+/* Dataset list: short category fields, wider dataset title. */
+#dataset-catalog table:has(thead th:nth-child(5)) :is(th, td):nth-child(1) { width: 11rem; }
+#dataset-catalog table:has(thead th:nth-child(5)) :is(th, td):nth-child(2) { width: 14rem; }
+#dataset-catalog table:has(thead th:nth-child(5)) :is(th, td):nth-child(3) { width: 20rem; }
+#dataset-catalog table:has(thead th:nth-child(5)) :is(th, td):nth-child(4) { width: 11rem; }
+#dataset-catalog table:has(thead th:nth-child(5)) :is(th, td):nth-child(5) { width: 13rem; }
+
+/* Representative cases: give the description substantially more space. */
+#dataset-catalog table:not(:has(thead th:nth-child(5))) :is(th, td):nth-child(1) { width: 11rem; }
+#dataset-catalog table:not(:has(thead th:nth-child(5))) :is(th, td):nth-child(2) { width: 13rem; }
+#dataset-catalog table:not(:has(thead th:nth-child(5))) :is(th, td):nth-child(3) { width: 21rem; }
+#dataset-catalog table:not(:has(thead th:nth-child(5))) :is(th, td):nth-child(4) { width: 32rem; }
+
+@media (max-width: 700px) {
+  #dataset-catalog { width: 98vw; }
+  #dataset-catalog .catalog-header { padding: .75rem; }
+  #dataset-catalog table { font-size: 12px; }
+  #dataset-catalog :is(th, td) { padding: 6px 8px; }
 }
