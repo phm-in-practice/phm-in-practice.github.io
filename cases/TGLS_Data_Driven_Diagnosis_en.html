@@ -1,21 +1,47 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A.1
-Anomaly Detection and Fault Diagnosis of a Turbine Generator Lubrication
-System | PHM in Practice</title><meta name="description" content="TGLS anomaly detection and component fault diagnosis — PHM in Practice"><style>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Data-Driven Anomaly Detection and Health Diagnosis of a Turbine Generator Lubrication System | PHM in Practice</title><meta content="TGLS anomaly detection and component fault diagnosis — PHM in Practice" name="description"/><style>
 :root{color-scheme:light;--ink:#182935;--navy:#152e40;--link:#006b86;--line:#dce4e9}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;color:var(--ink);background:#fff;font:18px/1.85 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;word-break:normal;overflow-wrap:break-word}a{color:var(--link);text-underline-offset:4px}header{background:var(--navy);color:white;padding:20px max(24px,calc((100vw - 1260px)/2));display:flex;gap:24px;align-items:center;justify-content:space-between}header a{color:white;text-decoration:none}header .brand{font-size:21px;font-weight:700}header nav{display:flex;gap:22px;font-size:15px}header a[aria-current=page]{text-decoration:underline}.layout{max-width:1260px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:48px 28px}aside{font-size:14px;align-self:start;position:sticky;top:24px;max-height:90vh;overflow:auto}aside strong{display:block;margin-bottom:12px}aside a{display:block;padding:6px 0;text-decoration:none}aside a.sub{font-size:13px;padding-left:12px;color:#4b6370}main{min-width:0;max-width:930px}h1{font-size:32px;line-height:1.4;letter-spacing:-.025em;margin:0 0 32px;color:var(--navy)}h2{font-size:26px;margin:58px 0 22px;padding-top:18px;border-top:1px solid var(--line);line-height:1.4;color:var(--navy)}h3{font-size:21px;margin:34px 0 16px;line-height:1.5}p{margin:0 0 22px}figure{margin:32px 0}figure img{display:block;max-width:100%;height:auto;margin:auto;cursor:zoom-in}figcaption,.caption{font-size:15px;line-height:1.6;color:#4a5d68;text-align:center;margin:12px 0 18px}.table-wrap{overflow:auto;margin:14px 0 28px}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}th,td{border:1px solid #d5dfe5;padding:11px 13px;text-align:left;vertical-align:middle}thead,table tr:first-child{background:#edf2f5;font-weight:600}tbody tr:nth-child(even){background:#fafcfd}.equation{text-align:center;overflow:auto;padding:15px 5px;margin:22px 0;white-space:nowrap}math{font-size:1.08em}footer{border-top:1px solid var(--line);padding:22px;text-align:center;font-size:14px;color:#59707e}dialog{max-width:96vw;max-height:96vh;border:0;padding:44px 12px 12px;border-radius:8px}dialog::backdrop{background:#000b}dialog img{max-width:90vw;max-height:85vh;object-fit:contain}dialog button{position:absolute;right:10px;top:8px;border:0;background:#edf2f5;font-size:20px;cursor:pointer}.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:5px;background:white;padding:8px;z-index:10}@media(max-width:850px){.layout{display:block;padding:28px 20px}aside{position:static;max-height:none;margin-bottom:32px;padding:16px;background:#f6f8fa}aside .sub{display:none}h1{font-size:27px}h2{font-size:23px}body{font-size:17px;line-height:1.85}header{padding:16px 20px;flex-wrap:wrap}header nav{gap:16px}}@media print{header,aside,footer{display:none}.layout{display:block;padding:0}main{max-width:none}body{font-size:11pt}.equation,figure,tr{break-inside:avoid}a{color:inherit}h2{border:0}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/en/">PHM in Practice</a><nav aria-label="Navigation"><a href="/en/">Home</a><a href="/en/examples/">PHM Examples</a><a href="A01_TGLS_ko.html">한국어</a><a href="A01_TGLS_en.html" aria-current="page">English</a></nav></header><div class="layout"><aside aria-label="Contents"><strong>Contents</strong><a class="" href="#section-2">A.1.1 TGLS Dataset</a><a class="sub" href="#section-3">Test Rig and Fault Modes</a><a class="sub" href="#section-4">Data Files and Labels</a><a class="sub" href="#section-5">Comparison of Normal and
-Fault Signals</a><a class="sub" href="#section-6">Time Windows and Model
-Inputs</a><a class="" href="#section-7">A.1.2 Anomaly Detection</a><a class="sub" href="#section-8">Mahalanobis-Distance
-Anomaly Detection</a><a class="sub" href="#section-9">Autoencoder Anomaly
-Detection</a><a class="" href="#section-10">A.1.3 Binary Component
-Diagnosis</a><a class="sub" href="#section-11">Three Feature Configurations</a><a class="sub" href="#section-12">Condition-Level
-Splitting and ANN Training</a><a class="sub" href="#section-13">Window-Level and
-Condition-Level Decisions</a><a class="" href="#section-14">A.1.4 Multiclass
-Fault Severity Diagnosis</a><a class="sub" href="#section-15">Model Architecture and
-Training</a><a class="sub" href="#section-16">Severity Decisions
-and Feature Comparison</a><a class="" href="#section-17">A.1.5 Overall Conclusions</a></aside><main id="main"><h1 id="section-1">A.1
-Anomaly Detection and Fault Diagnosis of a Turbine Generator Lubrication
-System</h1>
+
+
+
+
+/* Single shared visual standard for the two TGLS case pages. */
+html,body{background:#fff;color:#182935;}
+body{font:18px/1.85 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;}
+body > header.site-header{background:#152e40;color:#fff;}
+.layout{max-width:1260px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:48px 28px;margin:auto;}
+.layout > aside{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;background:#fff;color:#182935;font-size:14px;line-height:1.45;}
+.layout > aside strong{display:block;margin-bottom:12px;color:#182935;font-size:14px;}
+.layout > aside nav{margin:0;padding:0;display:block;}
+.layout > aside a,.layout > aside nav a{display:block;font-size:14px;line-height:1.45;color:#4b6370;text-decoration:none;padding:6px 0;font-weight:400;}
+.layout > aside a.sub,.layout > aside nav a.sub{font-size:13px;padding-left:12px;color:#4b6370;}
+.layout > aside a.sub2,.layout > aside nav a.sub2{padding-left:24px;font-size:13px;color:#4b6370;}
+.layout > aside a:hover,.layout > aside nav a:hover{color:#006b86;text-decoration:underline;}
+.layout > main.phm-document{min-width:0;max-width:930px;padding:0;margin:0;background:#fff;color:#182935;}
+.layout > main.phm-document > h1{font-size:32px;line-height:1.4;font-weight:700;letter-spacing:-.025em;color:#153e64;margin:0 0 32px;padding:0;border:0;background:transparent;}
+.layout > main.phm-document h2{font-size:26px;line-height:1.4;font-weight:700;color:#086b91;margin:58px 0 22px;padding:18px 0 0;border-top:1px solid #dce4e9;background:transparent;}
+.layout > main.phm-document h3{font-size:21px;line-height:1.5;font-weight:700;color:#153e64;margin:34px 0 16px;}
+.layout > main.phm-document h4{font-size:18px;line-height:1.5;color:#153e64;margin:28px 0 14px;}
+.layout > main.phm-document p:not(.equation):not(.caption):not(.table-note):not(.fig-note):not(.note-bar){font-size:18px;line-height:1.85;margin:0 0 22px;text-align:left;color:#182935;}
+.layout > main.phm-document figcaption,.layout > main.phm-document .caption,.layout > main.phm-document table caption{font-size:17px;line-height:1.7;color:#4a5d68;text-align:center;margin:12px 0 18px;font-weight:400;}
+.layout > main.phm-document table,.layout > main.phm-document th,.layout > main.phm-document td{font-size:15px;line-height:1.55;}
+.layout > main.phm-document .equation{font-size:18px;line-height:1.85;text-align:center;background:transparent;border:0;}
+.layout > main.phm-document figure img{max-width:100%;height:auto;}
+.layout > main.phm-document .fig-note,.layout > main.phm-document .table-note,.layout > main.phm-document .note-bar{font-size:15px;line-height:1.6;}
+@media(max-width:850px){.layout{display:block;padding:28px 20px}.layout > aside{position:static;max-height:none;margin-bottom:32px;padding:16px;background:#f6f8fa}.layout > aside .sub{display:none}.layout > main.phm-document > h1{font-size:27px}.layout > main.phm-document h2{font-size:23px}.layout > main.phm-document p:not(.equation):not(.caption):not(.table-note):not(.fig-note):not(.note-bar){font-size:17px}body{font-size:17px}}
+@media print{body > header.site-header,.layout > aside,footer{display:none}.layout{display:block;padding:0}.layout > main.phm-document{max-width:none}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="https://phm-in-practice.github.io/en/">PHM in Practice</a><nav aria-label="탐색"><a href="https://phm-in-practice.github.io/en/">Home</a><a href="https://phm-in-practice.github.io/en/examples/">PHM Examples</a><a href="TGLS_Data_Driven_Diagnosis_ko.html">한국어</a><a aria-current="page" href="TGLS_Data_Driven_Diagnosis_en.html">English</a></nav></header><div class="layout"><aside aria-label="Contents"><strong>Contents</strong><a class="" href="#section-2">1. TGLS Dataset</a><a class="sub" href="#section-3">1.1 Test Rig and Fault Modes</a><a class="sub" href="#section-4">1.2 Data Files and Labels</a><a class="sub" href="#section-5">1.3 Comparison of Normal and
+Fault Signals</a><a class="sub" href="#section-6">1.4 Time Windows and Model
+Inputs</a><a class="" href="#section-7">2. Anomaly Detection</a><a class="sub" href="#section-8">2.1 Mahalanobis-Distance
+Anomaly Detection</a><a class="sub" href="#section-9">2.2 Autoencoder Anomaly
+Detection</a><a class="" href="#section-10">3. Binary Component
+Diagnosis</a><a class="sub" href="#section-11">3.1 Three Feature Configurations</a><a class="sub" href="#section-12">3.2 Condition-Level
+Splitting and ANN Training</a><a class="sub" href="#section-13">3.3 Window-Level and
+Condition-Level Decisions</a><a class="" href="#section-14">4. Multiclass
+Fault Severity Diagnosis</a><a class="sub" href="#section-15">4.1 Model Architecture and
+Training</a><a class="sub" href="#section-16">4.2 Severity Decisions
+and Feature Comparison</a><a class="" href="#section-17">5. Overall Conclusions</a></aside><main class="phm-document" id="main"><h1 id="section-1">Data-Driven Anomaly Detection and Health Diagnosis of a Turbine Generator Lubrication System</h1>
 <p>A turbine generator lubrication system (TGLS) supplies oil to the
 journal bearings to form a lubricating film between the rotating shaft
 and the bearings and to remove heat generated during operation.
@@ -36,13 +62,13 @@ the lubrication components affect the bearing response.</p>
 <p>Implementing PHM based on these relationships requires sensor data
 under both normal and faulty conditions. However, deliberately
 introducing faults into an operating power plant is difficult. The test
-rig in Figure A.1 was therefore used to simulate four component fault
+rig in Figure 1.1 was therefore used to simulate four component fault
 modes at different severity levels and collect signals for their
 combinations. This case study begins with anomaly detection and then
 extends the analysis to binary component diagnosis and fault severity
 diagnosis.</p>
-<figure><img src="A01/fig01.png" alt="Figure A.1 Turbine generator lubrication test rig for simulated
-component faults"><figcaption>Figure A.1 Turbine generator lubrication test rig for simulated
+<figure><img alt="Figure 1.1 Turbine generator lubrication test rig for simulated
+component faults" src="TGLS_Data_Driven_Diagnosis/fig01.png"/><figcaption>Figure 1.1 Turbine generator lubrication test rig for simulated
 component faults</figcaption>
 </figure><p>The analysis follows the approach used in the textbook’s ZeMA
 hydraulic system example: learning how component faults affect sensor
@@ -53,18 +79,17 @@ serve as observations related to system performance. Because the
 available labels describe faults in the lubrication components, changes
 in bearing response must be distinguished from faults originating in the
 bearing itself.</p>
-<h2 id="section-2">A.1.1 TGLS Dataset</h2>
-<h3 id="section-3">Test Rig and Fault Modes</h3>
+<h2 id="section-2">1. TGLS Dataset</h2>
+<h3 id="section-3">1.1 Test Rig and Fault Modes</h3>
 <p>The four fault modes introduced into the rig are pump fault, filter
-blockage, cooler blockage, and cooler cooling fault, as shown in Figure
-A.2. Pump faults are implemented by switching operation between
+blockage, cooler blockage, and cooler cooling fault, as shown in Figure 1.2. Pump faults are implemented by switching operation between
 separately installed normal and faulty pumps. Filter and cooler
 blockages are simulated by restricting the oil path with valves, whereas
 the cooler cooling fault is simulated by blocking airflow from the
 cooling fan. A restriction in the cooler’s oil passage and a loss of
 cooling performance are therefore treated as separate fault modes.</p>
-<figure><img src="A01/fig15.png" alt="Figure A.2 Test rig and four component fault modes"><figcaption>Figure A.2 Test rig and four component fault modes</figcaption>
-</figure><p>Figure A.3 shows the sensor locations. The sensors are divided into
+<figure><img alt="Figure 1.2 Test rig and four component fault modes" src="TGLS_Data_Driven_Diagnosis/fig02.png" style="width:100%;max-width:650px;height:auto;display:block;margin:0 auto"/><figcaption>Figure 1.2 Test rig and four component fault modes</figcaption>
+</figure><p>Figure 1.3 shows the sensor locations. The sensors are divided into
 two groups according to their purpose. Twelve pressure, temperature, and
 flow sensors around the components are used to characterize component
 behavior and upstream–downstream relationships. Bearing supply pressure
@@ -72,11 +97,11 @@ Pb, metal temperature Tb, and vibration channel Vib (not shown in the
 schematic) monitor the bearing response affected by component faults.
 This distinction allows component diagnosis and deviations in bearing
 response from the normal reference to be assessed separately.</p>
-<figure><img src="A01/fig16.png" alt="Figure A.3 Oil circulation path and sensor locations"><figcaption>Figure A.3 Oil circulation path and sensor locations</figcaption>
-</figure><h3 id="section-4">Data Files and Labels</h3>
+<figure><img alt="Figure 1.3 Oil circulation path and sensor locations" src="TGLS_Data_Driven_Diagnosis/fig03.png" style="width:100%;max-width:650px;height:auto;display:block;margin:0 auto"/><figcaption>Figure 1.3 Oil circulation path and sensor locations</figcaption>
+</figure><h3 id="section-4">1.2 Data Files and Labels</h3>
 <p>The measured signals and fault labels are stored in data.mat and
 code.mat, respectively. The data variable has dimensions 17,400 × 15 ×
-81: 17,400 time samples from the 15 sensors listed in Table A.1 for each
+81: 17,400 time samples from the 15 sensors listed in Table 1.1 for each
 of 81 test conditions. The corresponding code variable is an 81 × 4
 array whose rows specify the levels of the four fault modes for each
 condition. Condition and sensor numbers in this case study start at 1,
@@ -90,7 +115,7 @@ larger values indicate greater severity. Under this convention,
 condition 28, [0, 0, 0, 0], is all-normal, and condition 27, [2, 2, 2,
 2], is all-severe. Three levels for each of four fault modes yield 3⁴ =
 81 combinations, with only one all-normal test record.</p>
-<p class="caption">Table A.1 Sensor order in data</p>
+<p class="caption">Table 1.1 Sensor order in data</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -177,15 +202,15 @@ condition 28, [0, 0, 0, 0], is all-normal, and condition 27, [2, 2, 2,
 </tr>
 </tbody>
 </table>
-</div><p>Among the sensors in Table A.1, P1–P4, T1–T5, and F1, F3, and F5 form
+</div><p>Among the sensors in Table 1.1, P1–P4, T1–T5, and F1, F3, and F5 form
 the component group; Pb, Tb, and Vib form the bearing-response group.
 Each record contains 17,400 samples. If the test duration is
 approximately 29 minutes, this corresponds to a sampling frequency of 10
 Hz.</p>
-<h3 id="section-5">Comparison of Normal and
+<h3 id="section-5">1.3 Comparison of Normal and
 Fault Signals</h3>
 <p>To examine the overall data characteristics, all-normal condition 28
-is compared with all-severe condition 27. Figure A.4 groups the
+is compared with all-severe condition 27. Figure 1.4 groups the
 component signals into pressure, temperature, and flow, with normal
 conditions on the left and faulty conditions on the right. Under faults,
 P2–P4 and the flow signals generally decrease and exhibit substantially
@@ -195,10 +220,10 @@ transient response before steady state. The record alone cannot
 establish the eventual equilibrium temperature, and the simultaneous
 introduction of multiple faults prevents attributing all observed
 changes to a single component.</p>
-<figure><img src="A01/fig04.png" alt="Figure A.4 Component pressure, temperature, and flow under all-normal
-and all-severe conditions"><figcaption>Figure A.4 Component pressure, temperature, and flow under all-normal
+<figure><img alt="Figure 1.4 Component pressure, temperature, and flow under all-normal
+and all-severe conditions" src="TGLS_Data_Driven_Diagnosis/fig04.png"/><figcaption>Figure 1.4 Component pressure, temperature, and flow under all-normal
 and all-severe conditions</figcaption>
-</figure><p>Figure A.5 compares bearing responses under the same two conditions.
+</figure><p>Figure 1.5 compares bearing responses under the same two conditions.
 Under faults, Pb falls from the normal level of approximately 1.2 to
 near zero, while Tb increases gradually over time, indicating a
 transient thermal response. These changes reflect the altered
@@ -208,10 +233,10 @@ temperature changes; interpretation requires confirming the signal
 definition and sampling information and calculating relevant features.
 The observations concern bearing responses to component faults, rather
 than evidence of a fault in the bearing itself.</p>
-<figure><img src="A01/fig05.png" alt="Figure A.5 Bearing supply pressure, metal temperature, and vibration
-under all-normal and all-severe conditions"><figcaption>Figure A.5 Bearing supply pressure, metal temperature, and vibration
+<figure><img alt="Figure 1.5 Bearing supply pressure, metal temperature, and vibration
+under all-normal and all-severe conditions" src="TGLS_Data_Driven_Diagnosis/fig05.png"/><figcaption>Figure 1.5 Bearing supply pressure, metal temperature, and vibration
 under all-normal and all-severe conditions</figcaption>
-</figure><h3 id="section-6">Time Windows and Model
+</figure><h3 id="section-6">1.4 Time Windows and Model
 Inputs</h3>
 <p>To examine changes during operation, each record of 17,400 samples is
 divided into 58 non-overlapping windows of 300 samples. The first window
@@ -238,7 +263,7 @@ statistics with difference-signal and physically motivated features to
 form 24-, 32-, and 44-dimensional vectors. Window-level results are then
 aggregated when a decision for the complete test condition is
 required.</p>
-<h2 id="section-7">A.1.2 Anomaly Detection</h2>
+<h2 id="section-7">2. Anomaly Detection</h2>
 <p>Anomaly detection evaluates how far signals under other test
 conditions depart from the normal reference. Pressure, temperature, and
 flow changes are represented by anomaly scores for the component group,
@@ -256,7 +281,7 @@ from limited normal data. Under this constraint, separate normal
 references are established using Mahalanobis distance and an
 autoencoder, and the remaining 80 component-fault conditions are
 evaluated for deviations from those references.</p>
-<h3 id="section-8">Mahalanobis-Distance
+<h3 id="section-8">2.1 Mahalanobis-Distance
 Anomaly Detection</h3>
 <p>Mahalanobis distance (MD), introduced in Section 4.3 of the textbook,
 measures deviation from the normal mean while accounting for covariance
@@ -277,15 +302,15 @@ this z-transformation with StandardScaler, allowing features such as
 mean pressure and temperature standard deviation to be handled in
 standardized coordinates.</p>
 <p>Let z denote the transformed observation vector and μ the normal
-mean. The Mahalanobis distance D(z) is given by Equation (A.1). The
+mean. The Mahalanobis distance D(z) is given by Equation (1). The
 standardization parameters, mean, and covariance estimated from normal
 data remain fixed when evaluating other conditions.</p>
-<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ᵀ</mi><mspace width="0.222em"></mspace><msubsup><mi>Σ</mi><mi>λ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">D(z)\  = \ \sqrt{(z\  - \ \mu)ᵀ\ \Sigma_{\lambda}^{- 1}\ (z\  - \ \mu)}</annotation></semantics></math>
-(A.1)</p>
-<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Σ</mi><mi>λ</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace><mi>λ</mi><mi>τ</mi><mi>I</mi><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>τ</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>t</mi><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\Sigma_{\lambda}\  = \ (1\  - \ \lambda)S\  + \ \lambda\tau I,\ \ \ \ \tau\  = \ tr(S)/p</annotation></semantics></math>
-(A.2)</p>
+<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>z</mi><mo form="postfix" stretchy="true">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mrow><mrow><mo form="prefix" stretchy="true">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>ᵀ</mi><mspace width="0.222em"></mspace><msubsup><mi>Σ</mi><mi>λ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mspace width="0.222em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">D(z)\  = \ \sqrt{(z\  - \ \mu)ᵀ\ \Sigma_{\lambda}^{- 1}\ (z\  - \ \mu)}</annotation></semantics></math>
+(1)</p>
+<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Σ</mi><mi>λ</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>λ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>S</mi><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace><mi>λ</mi><mi>τ</mi><mi>I</mi><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>τ</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>t</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>S</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\Sigma_{\lambda}\  = \ (1\  - \ \lambda)S\  + \ \lambda\tau I,\ \ \ \ \tau\  = \ tr(S)/p</annotation></semantics></math>
+(2)</p>
 <p>Covariance is estimated using the shrinkage formulation in Equation
-(A.2). With strongly correlated features or limited observations, the
+(2). With strongly correlated features or limited observations, the
 inverse of the empirical covariance matrix S can be unstable, causing MD
 to become excessively large even for small variations. To alleviate this
 problem, S is combined with τI, a matrix whose diagonal entries all
@@ -306,17 +331,17 @@ observations and the usual sample covariance therefore cannot be applied
 directly.</p>
 <p>For a new condition, the 24 or six features from each window are
 standardized using the normal reference, and one distance is calculated
-with Equation (A.1). Repeating this for 58 windows yields 58 distances.
-The left-hand plots in Figure A.6 show these distances for the normal
+with Equation (1). Repeating this for 58 windows yields 58 distances.
+The left-hand plots in Figure 2.1 show these distances for the normal
 record together with the thresholds, with the component group above and
 the bearing-response group below. Some normal scores exceed the
 threshold because the threshold is the 95th percentile of these same
 scores; they should not be interpreted as false alarms measured on
 independent normal tests.</p>
-<figure><img src="A01/fig06.png" alt="Figure A.6 Normal-reference Mahalanobis distances and
-threshold-exceedance fractions under component faults"><figcaption>Figure A.6 Normal-reference Mahalanobis distances and
+<figure><img alt="Figure 2.1 Normal-reference Mahalanobis distances and
+threshold-exceedance fractions under component faults" src="TGLS_Data_Driven_Diagnosis/fig06.png"/><figcaption>Figure 2.1 Normal-reference Mahalanobis distances and
 threshold-exceedance fractions under component faults</figcaption>
-</figure><p class="caption">Table A.2 Mahalanobis-distance results</p>
+</figure><p class="caption">Table 2.1 Mahalanobis-distance results</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -344,15 +369,15 @@ threshold-exceedance fractions under component faults</figcaption>
 </tr>
 </tbody>
 </table>
-</div><p>The right-hand plots in Figure A.6 summarize the fault-condition
+</div><p>The right-hand plots in Figure 2.1 summarize the fault-condition
 results as threshold-exceedance fractions. Each fraction is the number
 of windows above threshold divided by 58; a value of 1 means that every
 window exceeds the reference threshold. Normal condition 28 is excluded,
-leaving a gap at its position. As Table A.2 shows, all 4,640 windows
+leaving a gap at its position. As Table 2.1 shows, all 4,640 windows
 from the 80 fault conditions exceed threshold in both groups. Thus, in
 this dataset, component faults produce distinguishable deviations in
 both component signals and bearing responses.</p>
-<h3 id="section-9">Autoencoder Anomaly
+<h3 id="section-9">2.2 Autoencoder Anomaly
 Detection</h3>
 <p>Unlike MD, which summarizes signals through statistical features, an
 autoencoder learns to reconstruct normal signals and uses reconstruction
@@ -363,13 +388,13 @@ arrays of size 300 × 12 and 300 × 3, respectively. Each sensor is
 standardized using its mean and standard deviation across all 17,400
 samples of the normal record. These parameters remain fixed for other
 conditions, preserving fault-induced changes in signal level.</p>
-<p class="caption">Table A.3 Convolutional autoencoder architecture</p>
+<p class="caption">Table 2.2 Convolutional autoencoder architecture</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
 <th>Stage</th>
 <th>Layer</th>
-<th>Output size<br>
+<th>Output size<br/>
 (time × channels)</th>
 </tr>
 </thead>
@@ -406,7 +431,7 @@ conditions, preserving fault-induced changes in signal level.</p>
 </tr>
 </tbody>
 </table>
-</div><p>In the encoder in Table A.3, convolution reduces the temporal length
+</div><p>In the encoder in Table 2.2, convolution reduces the temporal length
 from 300 to 150 and then 75 while representing signal patterns. The
 decoder uses transposed convolution to restore the length to 300 and
 output reconstructed signals for C sensors. The weights are trained to
@@ -419,13 +444,13 @@ between input and output. The learning rate is 0.001, the batch size 32,
 and the maximum training duration 120 epochs. Because no separate
 validation data are available, training stops if the training loss does
 not improve for 15 epochs, and reconstruction uses the weights with the
-smallest training loss. As Figure A.7 shows, both losses generally
+smallest training loss. As Figure 2.2 shows, both losses generally
 decrease through 120 epochs. The minimum losses occur at epochs 118 and
 119 for the component and bearing-response models, respectively.</p>
-<figure><img src="A01/fig07.png" alt="Figure A.7 Training losses of the component and bearing-response
-autoencoders"><figcaption>Figure A.7 Training losses of the component and bearing-response
+<figure><img alt="Figure 2.2 Training losses of the component and bearing-response
+autoencoders" src="TGLS_Data_Driven_Diagnosis/fig07.png"/><figcaption>Figure 2.2 Training losses of the component and bearing-response
 autoencoders</figcaption>
-</figure><p class="caption">Table A.4 Autoencoder training results and RMSE thresholds</p>
+</figure><p class="caption">Table 2.3 Autoencoder training results and RMSE thresholds</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -451,13 +476,13 @@ autoencoders</figcaption>
 </tbody>
 </table>
 </div><p>After training, each test condition is reconstructed and the RMSE in
-Equation (A.3) is used as the anomaly score. Squared errors are averaged
+Equation (3) is used as the anomaly score. Squared errors are averaged
 over all 300 time points and C sensors within a window, and the square
 root is taken to obtain one score per window. A record is therefore
 represented by 58 reconstruction errors for the sensor group as a whole,
 rather than scores for a particular sensor.</p>
 <p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>w</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mfrac><mrow><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mn>300</mn></msubsup><mrow><msubsup><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></msubsup><msubsup><mi>e</mi><mrow><mi>w</mi><mi>t</mi><mi>c</mi></mrow><mn>2</mn></msubsup></mrow></mrow><mrow><mn>300</mn><mi>C</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">r_{w}\  = \ \sqrt{\frac{\sum_{t = 1}^{300}{\sum_{c = 1}^{C}e_{wtc}^{2}}}{300C}}</annotation></semantics></math>
-(A.3)</p>
+(3)</p>
 <p>In the equation, w denotes the window, t the time point within a
 window, c the sensor, and e the difference between the standardized
 input and reconstruction. The sensor count C is 12 for the component
@@ -466,55 +491,55 @@ standardized coordinates so that quantities with different physical
 units are not added directly. Thresholds are again the empirical 95th
 percentiles of the 58 normal RMSE values, giving 0.604 and 0.554 for the
 component and bearing-response models.</p>
-<p>The training losses and RMSE thresholds in Table A.4 are calculated
+<p>The training losses and RMSE thresholds in Table 2.3 are calculated
 differently. Training loss aggregates batch-level MSE while Dropout is
 active and weights are being updated, whereas anomaly scores are
 window-level RMSE values recalculated with the final selected weights
 and Dropout disabled.</p>
-<p>Figure A.8 shows normal-window RMSE values and threshold-exceedance
+<p>Figure 2.3 shows normal-window RMSE values and threshold-exceedance
 fractions for fault conditions. All 4,640 fault-condition windows exceed
 threshold in the component model. In the bearing-response model, all but
 one window of condition 1 exceed threshold: its fraction is 57/58, while
 the remaining conditions have fractions of 1. Bearing responses
 therefore also depart from the normal reference in most windows under
 component faults.</p>
-<figure><img src="A01/fig08.png" alt="Figure A.8 Normal-reference RMSE and fault-condition
-threshold-exceedance fractions for the autoencoders"><figcaption>Figure A.8 Normal-reference RMSE and fault-condition
+<figure><img alt="Figure 2.3 Normal-reference RMSE and fault-condition
+threshold-exceedance fractions for the autoencoders" src="TGLS_Data_Driven_Diagnosis/fig08.png"/><figcaption>Figure 2.3 Normal-reference RMSE and fault-condition
 threshold-exceedance fractions for the autoencoders</figcaption>
 </figure><p>The trained autoencoder can also reconstruct the original signals.
-Figure A.9 illustrates this for component sensor T4 and bearing sensor
+Figure 2.4 illustrates this for component sensor T4 and bearing sensor
 Tb under normal condition 28 and all-severe condition 27. Windows are
 reconstructed individually and concatenated in temporal order, so the
 horizontal axis spans all 17,400 samples. Original and reconstructed
 signals agree relatively well under the normal condition but differ
 substantially under faults.</p>
-<figure><img src="A01/fig09.png" alt="Figure A.9 Original and reconstructed T4 and Tb signals under
-all-normal and all-severe conditions"><figcaption>Figure A.9 Original and reconstructed T4 and Tb signals under
+<figure><img alt="Figure 2.4 Original and reconstructed T4 and Tb signals under
+all-normal and all-severe conditions" src="TGLS_Data_Driven_Diagnosis/fig09.png"/><figcaption>Figure 2.4 Original and reconstructed T4 and Tb signals under
 all-normal and all-severe conditions</figcaption>
-</figure><p>Figure A.10 examines condition 1 = [0, 0, 0, 1], in which only a
+</figure><p>Figure 2.5 examines condition 1 = [0, 0, 0, 1], in which only a
 moderate cooler cooling fault is introduced. The left-hand plots connect
 58 window-level RMSE scores for each sensor group in temporal order.
-Compared with the normal condition in the left-hand plots of Figure A.8,
+Compared with the normal condition in the left-hand plots of Figure 2.3,
 almost all windows exceed threshold. Scores also increase over time in
 both groups, consistent with transient responses such as rising
 temperature caused by reduced cooling performance.</p>
 <p>Group-level scores alone do not identify which sensors differ most,
 so reconstruction errors for the same condition are also aggregated by
-sensor. The bars on the right of Figure A.10 are calculated using
-Equation (A.4), combining all 17,400 errors for each sensor across 58
+sensor. The bars on the right of Figure 2.5 are calculated using
+Equation (4), combining all 17,400 errors for each sensor across 58
 windows of 300 samples. They indicate how well that sensor is
 reconstructed over the complete run.</p>
 <p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mfrac><mrow><msubsup><mo>∑</mo><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><mn>58</mn></msubsup><mrow><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mn>300</mn></msubsup><msubsup><mi>e</mi><mrow><mi>w</mi><mi>t</mi><mi>c</mi></mrow><mn>2</mn></msubsup></mrow></mrow><mrow><mn>58</mn><mspace width="0.222em"></mspace><mo>×</mo><mspace width="0.222em"></mspace><mn>300</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">R_{c}\  = \ \sqrt{\frac{\sum_{w = 1}^{58}{\sum_{t = 1}^{300}e_{wtc}^{2}}}{58\  \times \ 300}}</annotation></semantics></math>
-(A.4)</p>
+(4)</p>
 <p>Under this condition, large reconstruction errors occur in T4 and T5
 in the component group and Tb in the bearing-response group. These
 results can be interpreted as increased reconstruction error when
 reduced cooling performance causes temperature responses to depart from
 those learned from normal signals.</p>
-<figure><img src="A01/fig10.png" alt="Figure A.10 Window-level and sensor-level reconstruction RMSE for
-condition 1"><figcaption>Figure A.10 Window-level and sensor-level reconstruction RMSE for
+<figure><img alt="Figure 2.5 Window-level and sensor-level reconstruction RMSE for
+condition 1" src="TGLS_Data_Driven_Diagnosis/fig10.png"/><figcaption>Figure 2.5 Window-level and sensor-level reconstruction RMSE for
 condition 1</figcaption>
-</figure><h2 id="section-10">A.1.3 Binary Component
+</figure><h2 id="section-10">3. Binary Component
 Diagnosis</h2>
 <p>Having detected departures from the normal reference, the next step
 is to distinguish which components are faulty. Supervised binary
@@ -531,7 +556,7 @@ normal or faulty status for each component rather than selecting one of
 four mutually exclusive classes. This multilabel classification uses
 features from the 12 component sensors; bearing-response sensors Pb, Tb,
 and Vib are excluded.</p>
-<h3 id="section-11">Three Feature Configurations</h3>
+<h3 id="section-11">3.1 Three Feature Configurations</h3>
 <p>Three feature configurations are constructed to examine their effect
 on diagnostic performance. The first contains 24 statistical features
 from the original sensors. Adding upstream–downstream difference signals
@@ -540,13 +565,12 @@ indicators involving flow increases it to 44. The same configurations
 are used for severity diagnosis, allowing their effects to be compared
 across diagnostic tasks.</p>
 <p>The baseline comprises the window mean and standard deviation of each
-of 12 sensors, giving 24 features. The four difference signals in Table
-A.5 add eight mean and standard-deviation features to form the
+of 12 sensors, giving 24 features. The four difference signals in Table 3.1 add eight mean and standard-deviation features to form the
 32-dimensional configuration. Pump pressure rise, filter and cooler
 pressure drops, and the temperature decrease across the cooler
 explicitly provide upstream–downstream relationships in addition to
 individual sensor values.</p>
-<p class="caption">Table A.5 Upstream–downstream difference signals</p>
+<p class="caption">Table 3.1 Upstream–downstream difference signals</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -581,7 +605,7 @@ individual sensor values.</p>
 </div><p>Difference signals describe changes across components, but their
 magnitudes depend on operating flow as well as faults. For example,
 pressure loss can change with flow even at the same blockage level.
-Table A.6 therefore introduces pressure drop divided by flow or squared
+Table 3.2 therefore introduces pressure drop divided by flow or squared
 flow as indicators related to resistance. Flow multiplied by pressure
 rise is related to hydraulic power, while flow multiplied by temperature
 difference is related to heat transport. The means and standard
@@ -590,7 +614,7 @@ deviations of these six indicators add 12 features, producing the
 rather than rigorously calculated power, heat-transfer rates, or
 dimensionless quantities accounting for unit conversion and fluid
 properties.</p>
-<p class="caption">Table A.6 Additional physically motivated indicators</p>
+<p class="caption">Table 3.2 Additional physically motivated indicators</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -658,7 +682,7 @@ below the floor was displayed as 0.000 to three decimal places. The
 floor is applied only to the four resistance-indicator denominators; the
 power- and heat-transport-related products use the original F1 and F3
 values.</p>
-<h3 id="section-12">Condition-Level
+<h3 id="section-12">3.2 Condition-Level
 Splitting and ANN Training</h3>
 <p>Training, validation, and test sets are split by complete test
 condition. Of the 81 conditions, 30% are reserved for testing, and 20%
@@ -685,29 +709,29 @@ rate of 0.01, a batch size of 32, and a maximum of 1,000 epochs.
 Training stops after 30 epochs without improvement in validation loss,
 and the weights with the lowest validation loss are used for the final
 model.</p>
-<p>Figure A.11 shows training of the 44-feature model, the configuration
+<p>Figure 3.1 shows training of the 44-feature model, the configuration
 with the most features. The model has 494 parameters and is trained for
 37 epochs before restoring the weights from epoch 7, which gives the
 lowest validation loss. The training and validation losses at that epoch
 are 0.016 and 0.090, respectively.</p>
-<figure><img src="A01/fig11.png" alt="Figure A.11 Training and validation losses of the 44-feature binary
-ANN"><figcaption>Figure A.11 Training and validation losses of the 44-feature binary
+<figure><img alt="Figure 3.1 Training and validation losses of the 44-feature binary
+ANN" src="TGLS_Data_Driven_Diagnosis/fig11.png" style="width:100%;max-width:520px;height:auto;"/><figcaption>Figure 3.1 Training and validation losses of the 44-feature binary
 ANN</figcaption>
-</figure><h3 id="section-13">Window-Level and
+</figure><h3 id="section-13">3.3 Window-Level and
 Condition-Level Decisions</h3>
 <p>The trained model outputs a fault probability for each component in
 each window; a value of at least 0.5 is classified as faulty. For a
 complete run, the 58 probabilities for component j are averaged as in
-Equation (A.5), and the same threshold of 0.5 is applied. This preserves
+Equation (5), and the same threshold of 0.5 is applied. This preserves
 probability magnitudes while summarizing the overall response of a
 condition. It differs both from declaring a fault whenever any window is
 faulty and from a simple majority vote over binary window decisions.</p>
 <p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">¯</mo></mover><mi>j</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><msubsup><mo>∑</mo><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><mn>58</mn></msubsup><msub><mi>p</mi><mrow><mi>w</mi><mi>j</mi></mrow></msub></mrow><mn>58</mn></mfrac></mrow><annotation encoding="application/x-tex">{\overline{p}}_{j}\  = \ \frac{\sum_{w = 1}^{58}p_{wj}}{58}</annotation></semantics></math>
-(A.5)</p>
-<figure><img src="A01/fig12.png" alt="Figure A.12 Condition-level confusion matrices for 44-feature binary
-diagnosis"><figcaption>Figure A.12 Condition-level confusion matrices for 44-feature binary
+(5)</p>
+<figure><img alt="Figure 3.2 Condition-level confusion matrices for 44-feature binary
+diagnosis" src="TGLS_Data_Driven_Diagnosis/fig12.png" style="width:100%;max-width:560px;height:auto;"/><figcaption>Figure 3.2 Condition-level confusion matrices for 44-feature binary
 diagnosis</figcaption>
-</figure><p class="caption">Table A.7 Binary diagnosis accuracy for 25 test conditions</p>
+</figure><p class="caption">Table 3.3 Binary diagnosis accuracy for 25 test conditions</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -746,8 +770,8 @@ diagnosis</figcaption>
 </tr>
 </tbody>
 </table>
-</div><p>Results for the 25 test conditions are presented in Figure A.12 and
-Table A.7. With 44 features, accuracies are 100% for the pump, 100% for
+</div><p>Results for the 25 test conditions are presented in Figure 3.2 and
+Table 7. With 44 features, accuracies are 100% for the pump, 100% for
 filter blockage, 96% for cooler blockage, and 100% for the cooler
 cooling fault, averaging 99%. This is also equivalent to 99 correct
 decisions out of 100 component decisions across the 25 conditions. The
@@ -761,7 +785,7 @@ differences and flow relationships improves diagnosis. However, these
 are exploratory comparisons on the same test set. The advantage of 44
 features should be checked on new operating conditions and repeated
 tests rather than assumed to hold universally.</p>
-<h2 id="section-14">A.1.4 Multiclass
+<h2 id="section-14">4. Multiclass
 Fault Severity Diagnosis</h2>
 <p>After binary fault diagnosis, each fault mode is classified into
 normal, moderate, or severe levels. The same windows, 24-, 32-, and
@@ -769,7 +793,7 @@ normal, moderate, or severe levels. The same windows, 24-, 32-, and
 feature effects consistently. The ZeMA example in Section 5.3.7 uses a
 raw-signal CNN for severity diagnosis; here, an ANN takes the extracted
 features and jointly predicts the severity of the four fault modes.</p>
-<h3 id="section-15">Model Architecture and
+<h3 id="section-15">4.1 Model Architecture and
 Training</h3>
 <p>To represent severity, the binary ANN’s four sigmoid outputs are
 replaced by a three-node softmax output for each component. The d inputs
@@ -784,28 +808,28 @@ integer labels. Adam uses a learning rate of 0.01, a batch size of 32,
 and a maximum of 1,000 epochs. As in binary diagnosis, training stops
 after 30 epochs without validation-loss improvement and restores the
 best weights.</p>
-<figure><img src="A01/fig13.png" alt="Figure A.13 Training and validation losses of the 44-feature severity
-ANN"><figcaption>Figure A.13 Training and validation losses of the 44-feature severity
+<figure><img alt="Figure 4.1 Training and validation losses of the 44-feature severity
+ANN" src="TGLS_Data_Driven_Diagnosis/fig13.png" style="width:100%;max-width:520px;height:auto;"/><figcaption>Figure 4.1 Training and validation losses of the 44-feature severity
 ANN</figcaption>
-</figure><p>The 44-feature model in Figure A.13 has 582 parameters and is trained
+</figure><p>The 44-feature model in Figure 4.1 has 582 parameters and is trained
 for 37 epochs. Weights from epoch 7 are restored because they give the
 lowest validation loss; training and validation losses at that point are
 0.159 and 1.556. Thereafter, training loss falls while validation loss
 rises, showing that better fit to the training data does not necessarily
 improve performance on other conditions.</p>
-<h3 id="section-16">Severity Decisions
+<h3 id="section-16">4.2 Severity Decisions
 and Feature Comparison</h3>
-<p>Figure A.14 presents severity diagnosis for the same 25 test
+<p>Figure 4.2 presents severity diagnosis for the same 25 test
 conditions used in binary diagnosis. For each component, normal,
 moderate-fault, and severe-fault probabilities are averaged separately
 over the 58 windows. The level corresponding to the largest of these
 three averages is selected. For example, if the averages are 0.10 for
 normal, 0.65 for moderate, and 0.25 for severe, the condition is
 classified as moderate because 0.65 is the largest.</p>
-<figure><img src="A01/fig14.png" alt="Figure A.14 Condition-level confusion matrices for 44-feature
-severity diagnosis"><figcaption>Figure A.14 Condition-level confusion matrices for 44-feature
+<figure><img alt="Figure 4.2 Condition-level confusion matrices for 44-feature
+severity diagnosis" src="TGLS_Data_Driven_Diagnosis/fig14.png" style="width:100%;max-width:560px;height:auto;"/><figcaption>Figure 4.2 Condition-level confusion matrices for 44-feature
 severity diagnosis</figcaption>
-</figure><p class="caption">Table A.8 Severity diagnosis accuracy for 25 test conditions</p>
+</figure><p class="caption">Table 4.1 Severity diagnosis accuracy for 25 test conditions</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -844,7 +868,7 @@ severity diagnosis</figcaption>
 </tr>
 </tbody>
 </table>
-</div><p class="caption">Table A.8 compares severity diagnosis across feature configurations.
+</div><p class="caption">Table 4.1 compares severity diagnosis across feature configurations.
 With 44 features, accuracies are 100% for the pump, 96% for filter
 blockage, 92% for cooler blockage, and 68% for the cooler cooling fault,
 averaging 89%. The corresponding numbers of correct decisions are 25/25,
@@ -866,7 +890,7 @@ with other faults may contribute. The result is best interpreted as a
 limitation of severity discrimination with the present data, features,
 and model, rather than evidence that cooling-fault severity is
 fundamentally unidentifiable.</p>
-<h2 id="section-17">A.1.5 Overall Conclusions</h2>
+<h2 id="section-17">5. Overall Conclusions</h2>
 <p>The results illustrate the different data requirements of anomaly
 detection and supervised diagnosis. A reference built from one normal
 record detects deviations under component faults, but the absence of
@@ -889,4 +913,4 @@ reproducible.</p>
 <p>After evaluating these improvements, validation should be extended to
 changes in load and ambient conditions and to new fault conditions to
 establish diagnostic performance and the applicable operating range.</p>
-</main></div><footer>PHM in Practice · A.1 TGLS</footer><dialog aria-label="Enlarged figure"><button aria-label="Close">×</button><img alt=""></dialog><script>const viewer=document.querySelector('dialog');document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');const show=()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal()};img.addEventListener('click',show);img.addEventListener('keydown',e=>{if(e.key==='Enter')show()})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></body></html>
+</main></div><footer>PHM in Practice · TGLS Data-Driven Diagnosis</footer><dialog aria-label="Enlarged figure"><button aria-label="Close">×</button><img alt=""/></dialog><script>const viewer=document.querySelector('dialog');document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');const show=()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal()};img.addEventListener('click',show);img.addEventListener('keydown',e=>{if(e.key==='Enter')show()})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></body></html>

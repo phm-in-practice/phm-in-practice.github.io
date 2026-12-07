@@ -1,13 +1,42 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A.1 터빈발전기
-윤활시스템 이상감지 및 건전성진단 | PHM in Practice</title><meta name="description" content="TGLS anomaly detection and component fault diagnosis — PHM in Practice"><style>
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>터빈발전기 윤활시스템의 데이터기반 이상감지 및 건전성진단 | PHM in Practice</title><meta content="TGLS anomaly detection and component fault diagnosis — PHM in Practice" name="description"/><style>
 :root{color-scheme:light;--ink:#182935;--navy:#152e40;--link:#006b86;--line:#dce4e9}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;color:var(--ink);background:#fff;font:18px/1.85 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;word-break:normal;overflow-wrap:break-word}a{color:var(--link);text-underline-offset:4px}header{background:var(--navy);color:white;padding:20px max(24px,calc((100vw - 1260px)/2));display:flex;gap:24px;align-items:center;justify-content:space-between}header a{color:white;text-decoration:none}header .brand{font-size:21px;font-weight:700}header nav{display:flex;gap:22px;font-size:15px}header a[aria-current=page]{text-decoration:underline}.layout{max-width:1260px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:48px 28px}aside{font-size:14px;align-self:start;position:sticky;top:24px;max-height:90vh;overflow:auto}aside strong{display:block;margin-bottom:12px}aside a{display:block;padding:6px 0;text-decoration:none}aside a.sub{font-size:13px;padding-left:12px;color:#4b6370}main{min-width:0;max-width:930px}h1{font-size:32px;line-height:1.4;letter-spacing:-.025em;margin:0 0 32px;color:var(--navy)}h2{font-size:26px;margin:58px 0 22px;padding-top:18px;border-top:1px solid var(--line);line-height:1.4;color:var(--navy)}h3{font-size:21px;margin:34px 0 16px;line-height:1.5}p{margin:0 0 22px}figure{margin:32px 0}figure img{display:block;max-width:100%;height:auto;margin:auto;cursor:zoom-in}figcaption,.caption{font-size:15px;line-height:1.6;color:#4a5d68;text-align:center;margin:12px 0 18px}.table-wrap{overflow:auto;margin:14px 0 28px}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}th,td{border:1px solid #d5dfe5;padding:11px 13px;text-align:left;vertical-align:middle}thead,table tr:first-child{background:#edf2f5;font-weight:600}tbody tr:nth-child(even){background:#fafcfd}.equation{text-align:center;overflow:auto;padding:15px 5px;margin:22px 0;white-space:nowrap}math{font-size:1.08em}footer{border-top:1px solid var(--line);padding:22px;text-align:center;font-size:14px;color:#59707e}dialog{max-width:96vw;max-height:96vh;border:0;padding:44px 12px 12px;border-radius:8px}dialog::backdrop{background:#000b}dialog img{max-width:90vw;max-height:85vh;object-fit:contain}dialog button{position:absolute;right:10px;top:8px;border:0;background:#edf2f5;font-size:20px;cursor:pointer}.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:5px;background:white;padding:8px;z-index:10}@media(max-width:850px){.layout{display:block;padding:28px 20px}aside{position:static;max-height:none;margin-bottom:32px;padding:16px;background:#f6f8fa}aside .sub{display:none}h1{font-size:27px}h2{font-size:23px}body{font-size:17px;line-height:1.85}header{padding:16px 20px;flex-wrap:wrap}header nav{gap:16px}}@media print{header,aside,footer{display:none}.layout{display:block;padding:0}main{max-width:none}body{font-size:11pt}.equation,figure,tr{break-inside:avoid}a{color:inherit}h2{border:0}}
-</style></head><body><a class="skip" href="#main">본문 바로가기</a><header><a class="brand" href="/">PHM in Practice</a><nav aria-label="탐색"><a href="/">홈</a><a href="/examples/">PHM Examples</a><a href="A01_TGLS_ko.html" aria-current="page">한국어</a><a href="A01_TGLS_en.html" >English</a></nav></header><div class="layout"><aside aria-label="목차"><strong>목차</strong><a class="" href="#section-2">A.1.1 TGLS 데이터세트</a><a class="sub" href="#section-3">시험장치와 고장모드</a><a class="sub" href="#section-4">데이터 파일과 라벨</a><a class="sub" href="#section-5">정상과 결함 신호의 비교</a><a class="sub" href="#section-6">시간창 분할과 입력 구성</a><a class="" href="#section-7">A.1.2 이상감지</a><a class="sub" href="#section-8">마할라노비스 거리 기반
-이상감지</a><a class="sub" href="#section-9">오토인코더 기반 이상감지</a><a class="" href="#section-10">A.1.3 이진분류 기반
-건전성진단</a><a class="sub" href="#section-11">세 가지 특징 구성</a><a class="sub" href="#section-12">시험조건 단위 분할과 ANN
-학습</a><a class="sub" href="#section-13">시간창 판정과 시험조건 판정</a><a class="" href="#section-14">A.1.4 다중클래스 기반
-심각도진단</a><a class="sub" href="#section-15">모델 구성과 학습</a><a class="sub" href="#section-16">심각도 판정과 특징 구성의
-비교</a><a class="" href="#section-17">A.1.5 종합결론</a></aside><main id="main"><h1 id="section-1">A.1 터빈발전기
-윤활시스템 이상감지 및 건전성진단</h1>
+
+
+
+
+/* Single shared visual standard for the two TGLS case pages. */
+html,body{background:#fff;color:#182935;}
+body{font:18px/1.85 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;}
+body > header.site-header{background:#152e40;color:#fff;}
+.layout{max-width:1260px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:48px 28px;margin:auto;}
+.layout > aside{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;background:#fff;color:#182935;font-size:14px;line-height:1.45;}
+.layout > aside strong{display:block;margin-bottom:12px;color:#182935;font-size:14px;}
+.layout > aside nav{margin:0;padding:0;display:block;}
+.layout > aside a,.layout > aside nav a{display:block;font-size:14px;line-height:1.45;color:#4b6370;text-decoration:none;padding:6px 0;font-weight:400;}
+.layout > aside a.sub,.layout > aside nav a.sub{font-size:13px;padding-left:12px;color:#4b6370;}
+.layout > aside a.sub2,.layout > aside nav a.sub2{padding-left:24px;font-size:13px;color:#4b6370;}
+.layout > aside a:hover,.layout > aside nav a:hover{color:#006b86;text-decoration:underline;}
+.layout > main.phm-document{min-width:0;max-width:930px;padding:0;margin:0;background:#fff;color:#182935;}
+.layout > main.phm-document > h1{font-size:32px;line-height:1.4;font-weight:700;letter-spacing:-.025em;color:#153e64;margin:0 0 32px;padding:0;border:0;background:transparent;}
+.layout > main.phm-document h2{font-size:26px;line-height:1.4;font-weight:700;color:#086b91;margin:58px 0 22px;padding:18px 0 0;border-top:1px solid #dce4e9;background:transparent;}
+.layout > main.phm-document h3{font-size:21px;line-height:1.5;font-weight:700;color:#153e64;margin:34px 0 16px;}
+.layout > main.phm-document h4{font-size:18px;line-height:1.5;color:#153e64;margin:28px 0 14px;}
+.layout > main.phm-document p:not(.equation):not(.caption):not(.table-note):not(.fig-note):not(.note-bar){font-size:18px;line-height:1.85;margin:0 0 22px;text-align:left;color:#182935;}
+.layout > main.phm-document figcaption,.layout > main.phm-document .caption,.layout > main.phm-document table caption{font-size:17px;line-height:1.7;color:#4a5d68;text-align:center;margin:12px 0 18px;font-weight:400;}
+.layout > main.phm-document table,.layout > main.phm-document th,.layout > main.phm-document td{font-size:15px;line-height:1.55;}
+.layout > main.phm-document .equation{font-size:18px;line-height:1.85;text-align:center;background:transparent;border:0;}
+.layout > main.phm-document figure img{max-width:100%;height:auto;}
+.layout > main.phm-document .fig-note,.layout > main.phm-document .table-note,.layout > main.phm-document .note-bar{font-size:15px;line-height:1.6;}
+@media(max-width:850px){.layout{display:block;padding:28px 20px}.layout > aside{position:static;max-height:none;margin-bottom:32px;padding:16px;background:#f6f8fa}.layout > aside .sub{display:none}.layout > main.phm-document > h1{font-size:27px}.layout > main.phm-document h2{font-size:23px}.layout > main.phm-document p:not(.equation):not(.caption):not(.table-note):not(.fig-note):not(.note-bar){font-size:17px}body{font-size:17px}}
+@media print{body > header.site-header,.layout > aside,footer{display:none}.layout{display:block;padding:0}.layout > main.phm-document{max-width:none}}
+</style></head><body class="phm-case phm-case-data"><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><a class="brand" href="https://phm-in-practice.github.io/">PHM in Practice</a><nav aria-label="탐색"><a href="https://phm-in-practice.github.io/">홈</a><a href="https://phm-in-practice.github.io/examples/">PHM Examples</a><a aria-current="page" href="TGLS_Data_Driven_Diagnosis_ko.html">한국어</a><a href="TGLS_Data_Driven_Diagnosis_en.html">English</a></nav></header><div class="layout"><aside aria-label="목차"><strong>목차</strong><a class="" href="#section-2">1. TGLS 데이터세트</a><a class="sub" href="#section-3">1.1 시험장치와 고장모드</a><a class="sub" href="#section-4">1.2 데이터 파일과 라벨</a><a class="sub" href="#section-5">1.3 정상과 결함 신호의 비교</a><a class="sub" href="#section-6">1.4 시간창 분할과 입력 구성</a><a class="" href="#section-7">2. 이상감지</a><a class="sub" href="#section-8">2.1 마할라노비스 거리 기반
+이상감지</a><a class="sub" href="#section-9">2.2 오토인코더 기반 이상감지</a><a class="" href="#section-10">3. 이진분류 기반
+건전성진단</a><a class="sub" href="#section-11">3.1 세 가지 특징 구성</a><a class="sub" href="#section-12">3.2 시험조건 단위 분할과 ANN
+학습</a><a class="sub" href="#section-13">3.3 시간창 판정과 시험조건 판정</a><a class="" href="#section-14">4. 다중클래스 기반
+심각도진단</a><a class="sub" href="#section-15">4.1 모델 구성과 학습</a><a class="sub" href="#section-16">4.2 심각도 판정과 특징 구성의
+비교</a><a class="" href="#section-17">5. 종합결론</a></aside><main class="phm-document" id="main"><h1 id="section-1">터빈발전기 윤활시스템의 데이터기반 이상감지 및 건전성진단</h1>
 <p>터빈발전기 윤활시스템(turbine generator lubrication system, TGLS)은
 저널베어링에 윤활유를 공급하여 회전축과 베어링 사이에 유막을 형성하고,
 운전 중 발생하는 열을 제거하는 역할을 한다. 이러한 윤활과 냉각 기능이
@@ -25,12 +54,12 @@
 나타나는지도 살펴볼 수 있다.</p>
 <p>이러한 관계를 이용한 PHM을 구현하려면 정상뿐 아니라 여러 결함조건의
 센서데이터가 필요하지만, 실제 발전설비에서 결함을 인가하여 데이터를
-수집하기는 어렵다. 이에 그림 A.1의 시험장치에서 네 가지 구성품 결함을
+수집하기는 어렵다. 이에 그림 1.1의 시험장치에서 네 가지 구성품 결함을
 서로 다른 수준으로 모사하고, 그 조합에 따라 센서신호를 수집하였다. 본
 사례에서는 이 데이터를 대상으로 이상감지에서 출발하여 구성품별
 정상·결함을 구분하는 이진진단과 결함수준을 구분하는 심각도진단으로
 분석을 확장한다.</p>
-<figure><img src="A01/fig01.png" alt="그림 A.1 결함 모사를 위한 터빈발전기 윤활시스템 시험장치"><figcaption>그림 A.1 결함 모사를 위한 터빈발전기 윤활시스템 시험장치</figcaption>
+<figure><img alt="그림 1.1 결함 모사를 위한 터빈발전기 윤활시스템 시험장치" src="TGLS_Data_Driven_Diagnosis/fig01.png"/><figcaption>그림 1.1 결함 모사를 위한 터빈발전기 윤활시스템 시험장치</figcaption>
 </figure><p>분석의 기본 접근은 교재의 ZeMA 유압시스템 사례와 연결된다. 여러
 구성품의 결함이 센서신호에 미치는 영향을 학습하여 결함 여부와 심각도를
 진단한다는 점이 같다. 또한 구성품의 결함과 그 영향을 받는 시스템 성능을
@@ -38,26 +67,26 @@
 응답을 시스템 성능과 관련된 관측량으로 삼는다. 다만 주어진 라벨은
 윤활시스템 구성품의 결함수준이므로, 베어링 응답의 변화를 베어링 자체의
 결함과 구분하여 해석해야 한다.</p>
-<h2 id="section-2">A.1.1 TGLS 데이터세트</h2>
-<h3 id="section-3">시험장치와 고장모드</h3>
-<p>시험장치에 인가한 고장모드는 그림 A.2와 같이 펌프 고장, 필터 막힘,
+<h2 id="section-2">1. TGLS 데이터세트</h2>
+<h3 id="section-3">1.1 시험장치와 고장모드</h3>
+<p>시험장치에 인가한 고장모드는 그림 1.2와 같이 펌프 고장, 필터 막힘,
 쿨러 막힘, 쿨러 냉각 고장이다. 이 가운데 펌프 고장은 정상 펌프와 결함
 펌프를 각각 설치하고 두 펌프를 전환하여 운전하는 방식으로 구현한다.
 필터와 쿨러의 막힘은 밸브로 유로를 제한하여 모사하고, 쿨러 냉각 고장은
 냉각팬의 공기 흐름을 차단하여 모사한다. 따라서 쿨러에 대해서는 윤활유가
 흐르는 유로의 막힘과 냉각 기능의 저하를 별개의 고장모드로 다룬다.</p>
-<figure><img src="A01/fig02.png" alt="그림 A.2 시험장치와 네 가지 구성품 고장모드"><figcaption>그림 A.2 시험장치와 네 가지 구성품 고장모드</figcaption>
-</figure><p>이들 결함을 관찰하기 위한 센서의 위치는 그림 A.3과 같다. 센서는 관찰
+<figure><img alt="그림 1.2 시험장치와 네 가지 구성품 고장모드" src="TGLS_Data_Driven_Diagnosis/fig02.png" style="width:100%;max-width:650px;height:auto;display:block;margin:0 auto"/><figcaption>그림 1.2 시험장치와 네 가지 구성품 고장모드</figcaption>
+</figure><p>이들 결함을 관찰하기 위한 센서의 위치는 그림 1.3과 같다. 센서는 관찰
 목적에 따라 두 그룹으로 구분한다. 구성품 주변의 압력·온도·유량을
 측정하는 12개 센서는 구성품의 거동과 전후 관계를 파악하는 데 사용하며,
 베어링의 공급압력 Pb·메탈온도 Tb·진동 채널 Vib(그림에는 없음)는 구성품
 결함의 영향을 받는 베어링 측 응답을 관찰하는 데 사용한다. 이 구분에 따라
 구성품의 결함진단과 베어링 응답의 정상기준 대비 변화를 각각
 평가한다.</p>
-<figure><img src="A01/fig03.png" alt="그림 A.3 윤활유 경로와 센서 위치"><figcaption>그림 A.3 윤활유 경로와 센서 위치</figcaption>
-</figure><h3 id="section-4">데이터 파일과 라벨</h3>
+<figure><img alt="그림 1.3 윤활유 경로와 센서 위치" src="TGLS_Data_Driven_Diagnosis/fig03.png" style="width:100%;max-width:650px;height:auto;display:block;margin:0 auto"/><figcaption>그림 1.3 윤활유 경로와 센서 위치</figcaption>
+</figure><h3 id="section-4">1.2 데이터 파일과 라벨</h3>
 <p>측정신호와 결함라벨은 각각 data.mat와 code.mat에 저장되어 있다. data
-변수는 17,400 × 15 × 81 크기의 배열로, 81개 시험조건 각각에서 표 A.1의
+변수는 17,400 × 15 × 81 크기의 배열로, 81개 시험조건 각각에서 표 1.1의
 센서 15개로 수집한 17,400개 시간 샘플을 담고 있다. 이에 대응하는 code
 변수는 81 × 4 배열로, 각 행에는 해당 시험조건에서 인가한 네 고장모드의
 수준이 기록되어 있다. 이하에서 사용하는 조건 번호와 센서 번호는 MATLAB
@@ -70,7 +99,7 @@
 [2, 2, 2, 2]는 모두 심한 결함에 해당한다. 네 구성품 고장모드에 세 수준을
 조합하여 총 3⁴=81개 조건을 구성하였으며, 모두 정상인 조건의 시험기록은
 하나만 있다.</p>
-<p class="caption">표 A.1 data의 센서 순서</p>
+<p class="caption">표 1.1 data의 센서 순서</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -157,13 +186,13 @@
 </tr>
 </tbody>
 </table>
-</div><p class="caption">표 A.1에 정리한 센서 가운데 P1–P4, T1–T5, F1·F3·F5는 구성품 그룹에,
+</div><p>표 1.1에 정리한 센서 가운데 P1–P4, T1–T5, F1·F3·F5는 구성품 그룹에,
 Pb·Tb·Vib는 베어링 응답 그룹에 속한다. 한 기록의 길이는 17,400개
 샘플이며, 시험시간을 약 29분으로 보면 샘플링 주파수는 10 Hz에
 해당한다.</p>
-<h3 id="section-5">정상과 결함 신호의 비교</h3>
+<h3 id="section-5">1.3 정상과 결함 신호의 비교</h3>
 <p>데이터의 전반적인 특성을 살펴보기 위해 모두 정상인 조건 28과 모두
-심한 결함인 조건 27을 비교한다. 그림 A.4는 구성품 센서를
+심한 결함인 조건 27을 비교한다. 그림 1.4는 구성품 센서를
 압력·온도·유량으로 묶어 정상조건을 왼쪽에, 결함조건을 오른쪽에 배치한
 것이다. 결함조건에서 P2–P4의 압력과 유량은 대체로 낮아지고 변동성은
 현저히 증가하고 있다. 온도는 T4와 T5에서 상승하는 경향을 보이고 있다.
@@ -171,8 +200,8 @@ Pb·Tb·Vib는 베어링 응답 그룹에 속한다. 한 기록의 길이는 17,
 포함하는 것으로 보인다. 다만 이 기록 만으로 시험 종료 후의 수렴온도까지
 예측할 수는 없으며, 여러 결함을 동시에 인가하였으므로 관찰된 변화 전체를
 특정 구성품 하나의 영향으로 해석하기도 어렵다.</p>
-<figure><img src="A01/fig04.png" alt="그림 A.4 구성품 압력·온도·유량의 정상 및 모두 심한 결함 비교"><figcaption>그림 A.4 구성품 압력·온도·유량의 정상 및 모두 심한 결함 비교</figcaption>
-</figure><p>같은 두 조건의 베어링 응답을 비교한 그림 A.5에서는 결함조건의
+<figure><img alt="그림 1.4 구성품 압력·온도·유량의 정상 및 모두 심한 결함 비교" src="TGLS_Data_Driven_Diagnosis/fig04.png"/><figcaption>그림 1.4 구성품 압력·온도·유량의 정상 및 모두 심한 결함 비교</figcaption>
+</figure><p>같은 두 조건의 베어링 응답을 비교한 그림 1.5에서는 결함조건의
 공급압력 Pb가 정상조건의 약 1.2에서 0에 가까운 수준으로 낮아지고,
 메탈온도 Tb는 시간에 따라 점진적으로 상승하는 과도응답을 보인다. 이는
 구성품의 결함조건으로 인해 베어링이 받는 윤활·열적 조건도 달라진 것을
@@ -180,10 +209,10 @@ Pb·Tb·Vib는 베어링 응답 그룹에 속한다. 한 기록의 길이는 17,
 의미를 판단하려면 신호의 정의와 샘플링 정보를 확인하고 관련 특징을
 계산해야 한다. 여기서 확인하는 것은 구성품 결함에 따른 베어링 응답의
 변화이며, 베어링 자체의 결함 여부는 아니다.</p>
-<figure><img src="A01/fig05.png" alt="그림 A.5 베어링 공급압력·메탈온도·진동 채널의 정상 및 모두 심한 결함
-비교"><figcaption>그림 A.5 베어링 공급압력·메탈온도·진동 채널의 정상 및 모두 심한 결함
+<figure><img alt="그림 1.5 베어링 공급압력·메탈온도·진동 채널의 정상 및 모두 심한 결함
+비교" src="TGLS_Data_Driven_Diagnosis/fig05.png"/><figcaption>그림 1.5 베어링 공급압력·메탈온도·진동 채널의 정상 및 모두 심한 결함
 비교</figcaption>
-</figure><h3 id="section-6">시간창 분할과 입력 구성</h3>
+</figure><h3 id="section-6">1.4 시간창 분할과 입력 구성</h3>
 <p>본 사례에서는 운전 중 시간에 따른 신호의 변화를 살펴보기 위해, 한
 시험에서 수집한 17,400개 샘플을 300개씩 겹침 없이 분할하여 58개의
 시간창을 구성한다. 첫 시간창은 샘플 1–300, 둘째는 301–600이며, 마지막은
@@ -206,7 +235,7 @@ Pb·Tb·Vib는 베어링 응답 그룹에 속한다. 한 기록의 길이는 17,
 지표의 특징을 단계적으로 추가하여 24·32·44차원으로 특징벡터를 구성한다.
 운전 전체에 대한 판정이 필요할 때는 이렇게 얻은 시간창별 결과를 모아
 시험조건 단위의 결과로 집계한다.</p>
-<h2 id="section-7">A.1.2 이상감지</h2>
+<h2 id="section-7">2. 이상감지</h2>
 <p>본 절에서는 정상 운전에서 관찰한 신호를 기준으로, 다른 시험조건의
 신호가 얼마나 벗어나는지를 평가한다. 구성품 그룹에서는 압력·온도·유량
 센서신호의 변화를, 베어링 응답 그룹에서는 공급압력·메탈온도·진동의
@@ -221,7 +250,7 @@ Pb·Tb·Vib는 베어링 응답 그룹에 속한다. 한 기록의 길이는 17,
 평가라는 점을 고려하여 해석해야 한다. 이러한 조건에서 마할라노비스
 거리와 오토인코더로 정상기준을 각각 구축하고, 나머지 80개 구성품
 결함조건의 신호가 이 기준에서 벗어나는지 확인한다.</p>
-<h3 id="section-8">마할라노비스 거리 기반
+<h3 id="section-8">2.1 마할라노비스 거리 기반
 이상감지</h3>
 <p>교재 4.3절의 마할라노비스 거리(Mahalanobis Distance, MD)는 관측벡터가
 정상 평균에서 벗어난 정도를 특징 간 공분산까지 고려하여 나타내는
@@ -238,13 +267,13 @@ p는 구성품 그룹에서 12 × 2=24, 베어링 응답 그룹에서 3 × 2=6�
 StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 표준편차처럼
 척도가 다른 특징들을 표준화된 좌표에서 다룰 수 있다.</p>
 <p>변환한 관측벡터를 z, 정상 평균을 μ라 하면 마할라노비스 거리 D(z)는 식
-(A.1)과 같다. 이후 다른 조건을 평가할 때도 정상자료에서 구한 표준화
+(1)과 같다. 이후 다른 조건을 평가할 때도 정상자료에서 구한 표준화
 기준과 평균·공분산을 고정하여 사용한다.</p>
-<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ᵀ</mi><mspace width="0.222em"></mspace><msubsup><mi>Σ</mi><mi>λ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">D(z)\  = \ \sqrt{(z\  - \ \mu)ᵀ\ \Sigma_{\lambda}^{- 1}\ (z\  - \ \mu)}</annotation></semantics></math>
-(A.1)</p>
-<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Σ</mi><mi>λ</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace><mi>λ</mi><mi>τ</mi><mi>I</mi><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>τ</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>t</mi><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\Sigma_{\lambda}\  = \ (1\  - \ \lambda)S\  + \ \lambda\tau I,\ \ \ \ \tau\  = \ tr(S)/p</annotation></semantics></math>
-(A.2)</p>
-<p>공분산의 추정에는 식 (A.2)의 축소 방법을 적용한다. 특징 간 상관이
+<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>z</mi><mo form="postfix" stretchy="true">)</mo></mrow><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mrow><mrow><mo form="prefix" stretchy="true">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>ᵀ</mi><mspace width="0.222em"></mspace><msubsup><mi>Σ</mi><mi>λ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mspace width="0.222em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mi>z</mi><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>μ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">D(z)\  = \ \sqrt{(z\  - \ \mu)ᵀ\ \Sigma_{\lambda}^{- 1}\ (z\  - \ \mu)}</annotation></semantics></math>
+(1)</p>
+<p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Σ</mi><mi>λ</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace><mi>λ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>S</mi><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace><mi>λ</mi><mi>τ</mi><mi>I</mi><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mi>τ</mi><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mi>t</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>S</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\Sigma_{\lambda}\  = \ (1\  - \ \lambda)S\  + \ \lambda\tau I,\ \ \ \ \tau\  = \ tr(S)/p</annotation></semantics></math>
+(2)</p>
+<p>공분산의 추정에는 식 (2)의 축소 방법을 적용한다. 특징 간 상관이
 강하거나 관측자료가 적으면 경험적 공분산행렬 S의 역행렬이 불안정해져,
 작은 변동에도 MD가 지나치게 커질 수 있다. 이를 완화하기 위해 S를 모든
 대각 성분이 τ인 행렬
@@ -265,17 +294,17 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 일반 표본공분산을 전제로 하는 통상의 F분포 또는 카이제곱분포 기반
 임계값을 그대로 적용하기 어렵기 때문이다.</p>
 <p>이렇게 구축한 MD 방법을 새 조건에 적용할 때는 각 시간창에서 구한 24개
-또는 6개 특징을 정상기준으로 표준화하고, 식 (A.1)로 거리 하나를
+또는 6개 특징을 정상기준으로 표준화하고, 식 (1)로 거리 하나를
 계산한다. 이를 58개 시간창에 적용하면 58개의 거리값을 얻으며 이를
-정상조건에 적용한 결과를 그림 A.6의 좌측에 임계값과 함께 나타내었다.
+정상조건에 적용한 결과를 그림 2.1의 좌측에 임계값과 함께 나타내었다.
 여기서 위, 아래는 구성품 그룹과 베어링 그룹의 결과를 나타낸다. 정상기록
 중 일부 점수가 임계값을 넘는 것은 그 점수들의 95백분위수를 기준으로
 삼았기 때문이며, 독립적으로 수집한 정상시험에서 오경보가 발생한 결과로
 해석해서는 안 된다.</p>
-<figure><img src="A01/fig06.png" alt="그림 A.6 마할라노비스 거리의 정상기준 점수와 결함조건별 임계값
-초과비율"><figcaption>그림 A.6 마할라노비스 거리의 정상기준 점수와 결함조건별 임계값
+<figure><img alt="그림 2.1 마할라노비스 거리의 정상기준 점수와 결함조건별 임계값
+초과비율" src="TGLS_Data_Driven_Diagnosis/fig06.png"/><figcaption>그림 2.1 마할라노비스 거리의 정상기준 점수와 결함조건별 임계값
 초과비율</figcaption>
-</figure><p class="caption">표 A.2 마할라노비스 거리의 실행결과</p>
+</figure><p class="caption">표 2.1 마할라노비스 거리의 실행결과</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -283,7 +312,7 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 <th><strong>특징 수</strong></th>
 <th><strong>축소계수</strong></th>
 <th><strong>거리 임계값</strong></th>
-<th>결함조건의<br>
+<th>결함조건의<br/>
 초과 시간창 수</th>
 </tr>
 </thead>
@@ -304,14 +333,14 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 </tr>
 </tbody>
 </table>
-</div><p>결함조건의 이상감지 수행 결과는 그림 A.6 오른쪽의 임계값 초과비율로
+</div><p>결함조건의 이상감지 수행 결과는 그림 2.1 오른쪽의 임계값 초과비율로
 요약하였다. 한 조건의 58개 시간창 중 임계값을 넘은 수를 58로 나눈
 값이므로, 1이면 모든 시간창에서 정상기준을 초과한 것이다. 정상조건 28은
-표시 대상에서 제외하여 해당 위치가 비어 있다. 표 A.2에서 보듯 두 그룹
+표시 대상에서 제외하여 해당 위치가 비어 있다. 표 2.1에서 보듯 두 그룹
 모두 나머지 80조건의 4,640개 시간창에서 임계값을 초과하였다. 따라서 이
 데이터에서는 구성품 결함조건의 구성품 신호뿐 아니라 베어링 응답도
 정상기준과 구별되었다.</p>
-<h3 id="section-9">오토인코더 기반 이상감지</h3>
+<h3 id="section-9">2.2 오토인코더 기반 이상감지</h3>
 <p>통계특징으로 신호를 요약하는 MD와 달리, 오토인코더는 정상신호의
 형태를 재구성하도록 학습하고 그 재구성 오차로 이상을 평가한다. 이를 위해
 교재 4.5.2절의 ZeMA 사례와 같은 형태의 1차원 합성곱 오토인코더를
@@ -320,13 +349,13 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 값에서 구한 평균·표준편차로 신호를 표준화하여 크기를 맞춘다. 다른
 조건에도 이 기준을 고정하여 적용하므로 결함에 따른 신호 수준의 변화가
 입력에 유지된다.</p>
-<p class="caption">표 A.3 합성곱 오토인코더의 구조</p>
+<p class="caption">표 2.2 합성곱 오토인코더의 구조</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
 <th><strong>단계</strong></th>
 <th><strong>계층</strong></th>
-<th>출력 크기<br>
+<th>출력 크기<br/>
 (시간 × 채널)</th>
 </tr>
 </thead>
@@ -363,7 +392,7 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 </tr>
 </tbody>
 </table>
-</div><p class="caption">표 A.3의 부호화 과정에서는 합성곱을 통해 시간축 길이를 300에서 150,
+</div><p>표 2.2의 부호화 과정에서는 합성곱을 통해 시간축 길이를 300에서 150,
 다시 75로 줄이면서 신호의 패턴을 표현한다. 이어지는 복호화 과정에서는
 전치 합성곱으로 길이를 300으로 복원하여 C개 센서의 재구성신호를
 출력한다. 입력과 출력을 일치시키는 방향으로 가중치를 학습함으로써
@@ -374,12 +403,12 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 학습한다. 학습률은 0.001, 배치 크기는 32, 최대 학습은 120에포크로
 설정하였다. 본 사례에서는 별도의 검증데이터가 없으므로 학습손실이
 15에포크 동안 개선되지 않으면 종료하고, 가장 작은 학습손실을 얻은
-가중치를 이용하여 신호를 복원한다. 그림 A.7에서 보듯 두 모델의
+가중치를 이용하여 신호를 복원한다. 그림 2.2에서 보듯 두 모델의
 학습손실은 전반적으로 감소하였으며 최대 120에포크까지 학습한 결과 구성품
 및 베어링 모델 각각 학습손실이 가장 작았던 에포크는 118, 119로
 나타났다.</p>
-<figure><img src="A01/fig07.png" alt="그림 A.7 구성품 및 베어링 응답 오토인코더의 학습손실"><figcaption>그림 A.7 구성품 및 베어링 응답 오토인코더의 학습손실</figcaption>
-</figure><p class="caption">표 A.4 오토인코더의 학습결과와 RMSE 임계값</p>
+<figure><img alt="그림 2.2 구성품 및 베어링 응답 오토인코더의 학습손실" src="TGLS_Data_Driven_Diagnosis/fig07.png"/><figcaption>그림 2.2 구성품 및 베어링 응답 오토인코더의 학습손실</figcaption>
+</figure><p class="caption">표 2.3 오토인코더의 학습결과와 RMSE 임계값</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -405,57 +434,57 @@ StandardScaler로 수행한다. 이를 통해 압력의 평균이나 온도의 �
 </tbody>
 </table>
 </div><p>학습을 마친 모델에 각 시험조건을 입력하여 재구성신호를 구한 뒤, 식
-(A.3)의 RMSE를 이상점수로 사용한다. 시간창 하나에 포함된 300개 시점과
+(3)의 RMSE를 이상점수로 사용한다. 시간창 하나에 포함된 300개 시점과
 C개 센서의 오차를 모두 제곱평균하고 제곱근을 취하므로, 한 시간창에서
 점수 하나가 나온다. 따라서 한 시험기록의 결과는 특정 센서의 점수가 아닌
 해당 그룹 전체에 대한 58개의 재구성 오차로 표현된다.</p>
 <p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>w</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mfrac><mrow><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mn>300</mn></msubsup><mrow><msubsup><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></msubsup><msubsup><mi>e</mi><mrow><mi>w</mi><mi>t</mi><mi>c</mi></mrow><mn>2</mn></msubsup></mrow></mrow><mrow><mn>300</mn><mi>C</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">r_{w}\  = \ \sqrt{\frac{\sum_{t = 1}^{300}{\sum_{c = 1}^{C}e_{wtc}^{2}}}{300C}}</annotation></semantics></math>
-(A.3)</p>
+(3)</p>
 <p>식에서 w는 시간창, t는 시간창 내부의 시점, c는 센서 번호이며, e는
 표준화한 입력과 재구성값의 차이이다. 센서 수 C는 구성품 모델에서 12,
 베어링 응답 모델에서 3이다. 센서별로 표준화한 좌표에서 오차를 합산하므로
 서로 다른 물리 단위를 직접 더하는 문제를 피할 수 있다. 이 점수의
 임계값도 정상 58개 RMSE의 경험적 95백분위수로 정하며, 구성품과 베어링
 응답 모델에서 각각 0.604와 0.554를 얻었다.</p>
-<p class="caption">표 A.4의 학습손실과 RMSE 임계값은 계산 과정이 서로 다르다는 점에
+<p>표 2.3의 학습손실과 RMSE 임계값은 계산 과정이 서로 다르다는 점에
 유의해야 한다. 학습손실은 Dropout을 적용하고 가중치를 갱신하는 동안
 배치별 MSE를 집계한 값인 반면, 이상점수는 최종적으로 구한 가중치로
 Dropout 없이 새로 계산한 시간창별 RMSE이다.</p>
-<p>그림 A.8은 정상 시간창의 RMSE와 결함조건별 임계값 초과비율을
+<p>그림 2.3은 정상 시간창의 RMSE와 결함조건별 임계값 초과비율을
 보여준다. 구성품 모델에서는 80개 결함조건의 시간창 4,640개가 모두
 임계값을 초과하였다. 베어링 응답 모델에서는 조건 1의 한 시간창을
 제외하고 모두 초과하여, 조건 1의 초과비율은 57/58이고 나머지는 1이다.
 따라서 구성품 결함조건에서 베어링 응답도 대부분 정상기준과 차이를
 보였다고 해석할 수 있다.</p>
-<figure><img src="A01/fig08.png" alt="그림 A.8 오토인코더의 정상기준 RMSE와 결함조건별 임계값 초과비율"><figcaption>그림 A.8 오토인코더의 정상기준 RMSE와 결함조건별 임계값 초과비율</figcaption>
+<figure><img alt="그림 2.3 오토인코더의 정상기준 RMSE와 결함조건별 임계값 초과비율" src="TGLS_Data_Driven_Diagnosis/fig08.png"/><figcaption>그림 2.3 오토인코더의 정상기준 RMSE와 결함조건별 임계값 초과비율</figcaption>
 </figure><p>이렇게 구축한 오토인코더를 이용하면 원신호를 재구성, 즉 복원할 수
 있는데, 이를 정상조건 28과 모두 심한 결함조건 27에 대해 구성품 센서 T4와
-베어링 센서 Tb를 예로 하여 그림 A.9에 보였다. 각 시간창을 개별적으로
+베어링 센서 Tb를 예로 하여 그림 2.4에 보였다. 각 시간창을 개별적으로
 재구성한 뒤 시간순으로 이어 붙였으므로 가로축은 전체 17,400개 샘플에
 이른다. 정상조건에서는 비교적 원신호와 재구성신호가 비교적 일치하는 반면
 결함조건에서는 큰 차이를 보인다.</p>
-<figure><img src="A01/fig09.png" alt="그림 A.9 정상 및 모두 심한 결함조건에서 T4와 Tb의 입력·재구성신호
-비교"><figcaption>그림 A.9 정상 및 모두 심한 결함조건에서 T4와 Tb의 입력·재구성신호
+<figure><img alt="그림 2.4 정상 및 모두 심한 결함조건에서 T4와 Tb의 입력·재구성신호
+비교" src="TGLS_Data_Driven_Diagnosis/fig09.png"/><figcaption>그림 2.4 정상 및 모두 심한 결함조건에서 T4와 Tb의 입력·재구성신호
 비교</figcaption>
-</figure><p>그림 A.10에서는 쿨러 냉각 기능에 중간 수준 결함만 인가한 조건 1=[0,
+</figure><p>그림 2.5에서는 쿨러 냉각 기능에 중간 수준 결함만 인가한 조건 1=[0,
 0, 0, 1]을 살펴본다. 왼쪽 그림은 센서 그룹 전체에 대한 시간창별 RMSE
-58개를 시간순으로 연결한 것이다. 그림 A.8 왼쪽의 정상조건과 비교하면,
+58개를 시간순으로 연결한 것이다. 그림 2.3 왼쪽의 정상조건과 비교하면,
 거의 모든 시간창에서 이상점수 값이 임계값을 초과한다. 또한 두 그룹 모두
 시간에 따라 점수가 증가하고 있으며, 이는 냉각 기능 저하에 따른 온도 상승
 등의 과도응답으로 해석할 수 있다.</p>
 <p>한편 그룹 전체의 점수만으로는 어느 센서에서 차이가 큰지 알기
-어려우므로, 같은 조건의 오차를 센서별로도 집계한다. 그림 A.10 오른쪽의
-막대는 식 (A.4)와 같이 센서 하나에 대해 58개 시간창의 300개 시점, 즉
+어려우므로, 같은 조건의 오차를 센서별로도 집계한다. 그림 2.5 오른쪽의
+막대는 식 (4)와 같이 센서 하나에 대해 58개 시간창의 300개 시점, 즉
 17,400개 오차를 모두 모아 계산한 RMSE이다. 이는 운전 전체에서 해당
 센서를 얼마나 잘 재구성했는지 나타낸다.</p>
 <p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><msqrt><mfrac><mrow><msubsup><mo>∑</mo><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><mn>58</mn></msubsup><mrow><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mn>300</mn></msubsup><msubsup><mi>e</mi><mrow><mi>w</mi><mi>t</mi><mi>c</mi></mrow><mn>2</mn></msubsup></mrow></mrow><mrow><mn>58</mn><mspace width="0.222em"></mspace><mo>×</mo><mspace width="0.222em"></mspace><mn>300</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">R_{c}\  = \ \sqrt{\frac{\sum_{w = 1}^{58}{\sum_{t = 1}^{300}e_{wtc}^{2}}}{58\  \times \ 300}}</annotation></semantics></math>
-(A.4)</p>
+(4)</p>
 <p>본 조건에서는 구성품 그룹의 T4·T5와 베어링 응답 그룹의 Tb에서 큰
 재구성 오차가 나타난다. 이는 냉각 기능 저하로 온도 응답이 정상조건과
 달라지면서, 정상신호로 학습한 모델의 재구성 오차가 커진 것으로 해석할 수
 있다.</p>
-<figure><img src="A01/fig10.png" alt="그림 A.10 조건 1의 시간창별 RMSE와 센서별 재구성 RMSE"><figcaption>그림 A.10 조건 1의 시간창별 RMSE와 센서별 재구성 RMSE</figcaption>
-</figure><h2 id="section-10">A.1.3 이진분류 기반
+<figure><img alt="그림 2.5 조건 1의 시간창별 RMSE와 센서별 재구성 RMSE" src="TGLS_Data_Driven_Diagnosis/fig10.png"/><figcaption>그림 2.5 조건 1의 시간창별 RMSE와 센서별 재구성 RMSE</figcaption>
+</figure><h2 id="section-10">3. 이진분류 기반
 건전성진단</h2>
 <p>앞 절에서 정상기준과의 차이를 감지하였다면, 이제는 그 차이를 유발한
 구성품의 결함 여부를 구분한다. 이를 위해 81개 시험조건의 구성품
@@ -469,7 +498,7 @@ Dropout 없이 새로 계산한 시간창별 RMSE이다.</p>
 모델은 네 클래스 중 하나를 선택하는 것이 아니고 구성품별로 정상·결함을
 예측한다. 이러한 다중라벨 분류에는 구성품 센서 12개에서 얻은 특징을
 사용하며, 베어링 응답 센서 Pb·Tb·Vib는 포함하지 않는다.</p>
-<h3 id="section-11">세 가지 특징 구성</h3>
+<h3 id="section-11">3.1 세 가지 특징 구성</h3>
 <p>입력 특징이 진단성능에 미치는 영향을 살펴보기 위해 세 단계로 나누어
 특징을 구성한다. 먼저 원센서의 통계특징 만으로 24차원을 구성하고, 구성품
 전후의 센서 차이신호를 더하여 32차원으로 확장한 다음, 유량과의 관계를
@@ -477,11 +506,11 @@ Dropout 없이 새로 계산한 시간창별 RMSE이다.</p>
 심각도진단에도 공통으로 적용하므로, 진단 목적에 따라 추가 특징의 효과가
 어떻게 달라지는지 함께 살펴볼 수 있다.</p>
 <p>기본 24차원은 12개 센서 각각의 시간창 내 평균과 표준편차로
-이루어진다. 여기에 표 A.5의 차이신호 네 개에서 구한 평균·표준편차 8개를
+이루어진다. 여기에 표 3.1의 차이신호 네 개에서 구한 평균·표준편차 8개를
 더하면 32차원이 된다. 펌프 전후의 압력상승, 필터와 쿨러의 압력손실,
 쿨러의 온도 감소를 직접 입력함으로써 개별 센서값에 더하여 구성품 전후의
 관계를 모델에 제공하는 것이다.</p>
-<p class="caption">표 A.5 구성품 전후의 차이신호</p>
+<p class="caption">표 3.1 구성품 전후의 차이신호</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -515,13 +544,13 @@ Dropout 없이 새로 계산한 시간창별 RMSE이다.</p>
 </table>
 </div><p>차이신호는 구성품 전후의 변화를 표현하지만, 그 크기는 결함뿐 아니라
 운전 중의 유량에도 영향을 받는다. 예를 들어 같은 막힘 정도에서도 유량이
-달라지면 압력손실이 달라질 수 있으므로, 표 A.6과 같이 차압을 유량 또는
+달라지면 압력손실이 달라질 수 있으므로, 표 3.2과 같이 차압을 유량 또는
 유량 제곱으로 나눈 값을 저항과 관련된 지표로 사용한다. 유량과 압력상승의
 곱은 유체동력, 유량과 온도차의 곱은 열수송과 관련된 지표로 추가한다.
 이들 여섯 지표의 평균·표준편차 12개를 32차원에 더한 것이 44차원
 구성이다. 물리 거동을 반영하기 위한 대리 지표이므로, 단위 변환과 유체
 물성을 반영한 엄밀한 동력·열량이나 무차원수로 해석하지는 않는다.</p>
-<p class="caption">표 A.6 물리 거동을 반영한 추가 지표</p>
+<p class="caption">표 3.2 물리 거동을 반영한 추가 지표</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -584,7 +613,7 @@ F3 중앙값의 1%와 10⁻⁸ 중 큰 값으로 정하였다. 저장된 실행�
 0.005였고 하한 적용 비율은 소수 셋째 자리까지 0.000으로 표시되었다.
 하한은 네 저항 지표의 분모에만 적용하며, 동력·열수송 관련 곱 지표에는
 원래 유량 F1·F3를 사용한다.</p>
-<h3 id="section-12">시험조건 단위 분할과 ANN
+<h3 id="section-12">3.2 시험조건 단위 분할과 ANN
 학습</h3>
 <p>학습·검증·시험의 분할은 시험조건 단위로 수행한다. 이를 위해 81개 조건
 중 30%를 시험에, 나머지 중 20%를 검증에 배정하여 학습 44개·검증
@@ -607,22 +636,22 @@ F3 중앙값의 1%와 10⁻⁸ 중 큰 값으로 정하였다. 저장된 실행�
 학습률 0.01, 배치 크기 32, 최대 1,000에포크로 설정한다. 검증손실이
 30에포크 동안 개선되지 않으면 종료하고 최저 검증손실의 가중치를 이용하여
 모델을 구축한다.</p>
-<p>그림 A.11은 가장 많은 특징을 적용한 44차원 모델의 학습 과정을
+<p>그림 3.1은 가장 많은 특징을 적용한 44차원 모델의 학습 과정을
 보여준다. 파라미터 수는 494개이며 37에포크까지 학습한 뒤 검증손실이 가장
 작았던 7번째 에포크의 가중치를 복원하였다. 해당 시점의 학습손실은 0.016,
 검증손실은 0.090이다.</p>
-<figure><img src="A01/fig11.png" alt="그림 A.11 44차원 이진진단 ANN의 학습 및 검증손실"><figcaption>그림 A.11 44차원 이진진단 ANN의 학습 및 검증손실</figcaption>
-</figure><h3 id="section-13">시간창 판정과 시험조건 판정</h3>
+<figure><img alt="그림 3.1 44차원 이진진단 ANN의 학습 및 검증손실" src="TGLS_Data_Driven_Diagnosis/fig11.png" style="width:100%;max-width:520px;height:auto;"/><figcaption>그림 3.1 44차원 이진진단 ANN의 학습 및 검증손실</figcaption>
+</figure><h3 id="section-13">3.3 시간창 판정과 시험조건 판정</h3>
 <p>학습된 모델은 시간창마다 구성품별 결함확률을 출력하며, 0.5 이상을
-결함으로 판정한다. 운전 전체를 평가할 때는 식 (A.5)와 같이 구성품 j에
+결함으로 판정한다. 운전 전체를 평가할 때는 식 (5)와 같이 구성품 j에
 대한 시간창 w의 확률을 58개 시간창에 걸쳐 평균한 후 같은 기준 0.5를
 적용한다. 이 방식은 확률의 크기를 유지하면서 한 시험조건의 전반적인
 응답을 요약한다. 이 방법은 한 시간창이라도 결함이면 전체를 결함으로
 판정하는 것과 다르고, 시간창별 0·1 결과의 단순 과반수 투표도 아니다.</p>
 <p class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">¯</mo></mover><mi>j</mi></msub><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.222em"></mspace><mfrac><mrow><msubsup><mo>∑</mo><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><mn>58</mn></msubsup><msub><mi>p</mi><mrow><mi>w</mi><mi>j</mi></mrow></msub></mrow><mn>58</mn></mfrac></mrow><annotation encoding="application/x-tex">{\overline{p}}_{j}\  = \ \frac{\sum_{w = 1}^{58}p_{wj}}{58}</annotation></semantics></math>
-(A.5)</p>
-<figure><img src="A01/fig12.png" alt="그림 A.12 44차원 이진진단의 시험조건 단위 혼동행렬"><figcaption>그림 A.12 44차원 이진진단의 시험조건 단위 혼동행렬</figcaption>
-</figure><p class="caption">표 A.7 25개 시험조건의 이진진단 정확도</p>
+(5)</p>
+<figure><img alt="그림 3.2 44차원 이진진단의 시험조건 단위 혼동행렬" src="TGLS_Data_Driven_Diagnosis/fig12.png" style="width:100%;max-width:560px;height:auto;"/><figcaption>그림 3.2 44차원 이진진단의 시험조건 단위 혼동행렬</figcaption>
+</figure><p class="caption">표 3.3 25개 시험조건의 이진진단 정확도</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -661,7 +690,7 @@ F3 중앙값의 1%와 10⁻⁸ 중 큰 값으로 정하였다. 저장된 실행�
 </tr>
 </tbody>
 </table>
-</div><p>시험조건 25개에 대한 결과는 그림 A.12와 표 A.7에 정리하였다. 44차원
+</div><p>시험조건 25개에 대한 결과는 그림 3.2와 표 3.3에 정리하였다. 44차원
 특징을 사용한 경우, 구성품별 정확도는 펌프 100%, 필터 막힘 100%, 쿨러
 막힘 96%, 쿨러 냉각 고장 100%로, 네 정확도의 평균은 99%이다. 이는 25개
 시험조건의 네 구성품에 대한 총 100개 판정 중 99개를 맞힌 결과와 같다.
@@ -674,7 +703,7 @@ F3 중앙값의 1%와 10⁻⁸ 중 큰 값으로 정하였다. 저장된 실행�
 것이다. 다만 같은 시험 집합을 사용하여 특징 구성을 비교한 탐색적
 결과이므로, 44차원이 항상 우수하다고 일반화하기보다는 새로운 운전조건과
 반복시험에서 효과가 유지되는지 확인할 필요가 있다.</p>
-<h2 id="section-14">A.1.4 다중클래스 기반
+<h2 id="section-14">4. 다중클래스 기반
 심각도진단</h2>
 <p>이진진단에서 결함 여부를 구분한 데 이어, 본 진단에서는 각 고장모드를
 정상·중간 결함·심한 결함의 세 수준으로 구분한다. 특징의 효과를 일관되게
@@ -682,7 +711,7 @@ F3 중앙값의 1%와 10⁻⁸ 중 큰 값으로 정하였다. 저장된 실행�
 동일하게 사용한다. 교재 5.3.7절의 ZeMA 사례에서는 원신호 기반 CNN으로
 심각도를 진단하였으나, 여기서는 이미 추출한 특징을 입력하는 ANN으로 네
 고장모드의 심각도를 함께 예측한다.</p>
-<h3 id="section-15">모델 구성과 학습</h3>
+<h3 id="section-15">4.1 모델 구성과 학습</h3>
 <p>심각도를 표현하기 위해 이진 ANN의 네 sigmoid 출력을 구성품별 3노드
 softmax 출력으로 바꾼다. d개 입력과 10개 ReLU 은닉노드는 공유하되, 각
 구성품은 정상·중간·심함의 확률을 따로 출력하며 그 세 확률의 합이 1이
@@ -694,24 +723,24 @@ softmax 출력으로 바꾼다. d개 입력과 10개 ReLU 은닉노드는 공유
 적용한다. Adam 학습률 0.01, 배치 크기 32, 최대 1,000에포크를 사용하고,
 이진진단과 마찬가지로 검증손실이 30에포크 동안 개선되지 않으면 종료하여
 최적 가중치를 복원한다.</p>
-<figure><img src="A01/fig13.png" alt="그림 A.13 44차원 심각도진단 ANN의 학습 및 검증손실"><figcaption>그림 A.13 44차원 심각도진단 ANN의 학습 및 검증손실</figcaption>
-</figure><p>그림 A.13의 44차원 모델은 파라미터가 582개이며 37에포크까지
+<figure><img alt="그림 4.1 44차원 심각도진단 ANN의 학습 및 검증손실" src="TGLS_Data_Driven_Diagnosis/fig13.png" style="width:100%;max-width:520px;height:auto;"/><figcaption>그림 4.1 44차원 심각도진단 ANN의 학습 및 검증손실</figcaption>
+</figure><p>그림 4.1의 44차원 모델은 파라미터가 582개이며 37에포크까지
 학습하였다. 검증손실이 가장 작았던 7번째 에포크의 가중치를 복원하였으며,
 그 시점의 학습손실은 0.159, 검증손실은 1.556이다. 이후 학습손실은
 감소하는 반면 검증손실은 증가하는 양상을 보여, 학습자료에 대한 적합이
 계속 좋아져도 새로운 조건의 성능까지 개선되는 것은 아님을 알 수
 있다.</p>
-<h3 id="section-16">심각도 판정과 특징 구성의
+<h3 id="section-16">4.2 심각도 판정과 특징 구성의
 비교</h3>
-<p>그림 A.14는 이진진단과 동일한 시험조건 25개에 대한 심각도진단
+<p>그림 4.2는 이진진단과 동일한 시험조건 25개에 대한 심각도진단
 결과이다. 각 구성품에 대해 58개 시간창의 정상확률, 중간 결함확률, 심한
 결함확률을 각각 평균하여 세 값을 구한 뒤, 그중 가장 큰 값에 해당하는
 수준을 해당 시험조건의 심각도로 판정하였다. 예를 들어 한 구성품의 58개
 시간창에서 수준별 확률을 각각 평균한 결과가 정상 0.10, 중간 0.65, 심함
 0.25이라면 중간의 평균확률 0.65가 가장 크므로 ‘중간 결함’으로
 판정한다.</p>
-<figure><img src="A01/fig14.png" alt="그림 A.14 44차원 심각도진단의 시험조건 단위 혼동행렬"><figcaption>그림 A.14 44차원 심각도진단의 시험조건 단위 혼동행렬</figcaption>
-</figure><p class="caption">표 A.8 25개 시험조건의 심각도진단 정확도</p>
+<figure><img alt="그림 4.2 44차원 심각도진단의 시험조건 단위 혼동행렬" src="TGLS_Data_Driven_Diagnosis/fig14.png" style="width:100%;max-width:560px;height:auto;"/><figcaption>그림 4.2 44차원 심각도진단의 시험조건 단위 혼동행렬</figcaption>
+</figure><p class="caption">표 4.1 25개 시험조건의 심각도진단 정확도</p>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
@@ -750,7 +779,7 @@ softmax 출력으로 바꾼다. d개 입력과 10개 ReLU 은닉노드는 공유
 </tr>
 </tbody>
 </table>
-</div><p class="caption">표 A.8은 특징 구성에 따른 심각도진단 정확도를 비교한 것이다. 44차원
+</div><p>표 4.1은 특징 구성에 따른 심각도진단 정확도를 비교한 것이다. 44차원
 특징을 사용한 경우, 구성품별 정확도는 펌프 100%, 필터 막힘 96%, 쿨러
 막힘 92%, 쿨러 냉각 고장 68%로, 네 정확도의 평균은 89%이다. 구성품별
 정답 수는 펌프 25/25, 필터 막힘 24/25, 쿨러 막힘 23/25, 쿨러 냉각 고장
@@ -768,7 +797,7 @@ softmax 출력으로 바꾼다. d개 입력과 10개 ReLU 은닉노드는 공유
 결함과의 조합 등이 영향을 주었을 가능성이 있다. 따라서 이 결과는 현재의
 데이터·특징·모델에서 나타난 심각도 식별의 한계로 해석하는 것이 적절하며,
 냉각 고장의 심각도가 원리적으로 식별 불가능함을 의미하지는 않는다.</p>
-<h2 id="section-17">A.1.5 종합결론</h2>
+<h2 id="section-17">5. 종합결론</h2>
 <p>이상의 결과에서 이상감지와 지도학습 기반 진단에 필요한 데이터 조건의
 차이를 확인할 수 있었다. 이상감지는 정상기록 하나로 구축한 기준으로
 결함조건의 응답 차이를 검출하였으나, 추가 정상시험이 없어 오경보율을
@@ -787,4 +816,4 @@ softmax 출력으로 바꾼다. d개 입력과 10개 ReLU 은닉노드는 공유
 <p>이러한 개선의 효과를 확인한 뒤에는 부하·주변환경의 변화와 새로운
 결함조건을 포함하는 자료로 평가 범위를 넓혀, 실제 운전에서의 진단성능과
 적용 범위를 검증해야 한다.</p>
-</main></div><footer>PHM in Practice · A.1 TGLS</footer><dialog aria-label="그림 확대"><button aria-label="닫기">×</button><img alt=""></dialog><script>const viewer=document.querySelector('dialog');document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');const show=()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal()};img.addEventListener('click',show);img.addEventListener('keydown',e=>{if(e.key==='Enter')show()})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></body></html>
+</main></div><dialog aria-label="그림 확대"><button aria-label="닫기">×</button><img alt=""/></dialog><script>const viewer=document.querySelector('dialog');document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');const show=()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal()};img.addEventListener('click',show);img.addEventListener('keydown',e=>{if(e.key==='Enter')show()})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></body></html>
