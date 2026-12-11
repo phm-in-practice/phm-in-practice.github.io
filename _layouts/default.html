@@ -10,6 +10,15 @@
 {%- endif -%}
 <html lang="{% if ko %}ko{% else %}en{% endif %}">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M957NW1X67"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M957NW1X67');
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.ref == "home" %}PHM in Practice{% else %}{{ page.title }} | PHM in Practice{% endif %}</title>
