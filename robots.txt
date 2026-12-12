@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://phm-in-practice.github.io/sitemap.xml
