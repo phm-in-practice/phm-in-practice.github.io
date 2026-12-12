@@ -4,6 +4,8 @@ ref: home
 permalink: /
 title: PHM in Practice
 subtitle: 실제 센서 데이터를 활용한 PHM 구현사례와 실습 코드
+description: "건전성예측관리(PHM) 실습 플랫폼. 실제 센서 데이터, Python 및 Google Colab 코드로 이상감지, 고장진단, 잔여수명 예측을 학습합니다."
+seo_title: "PHM in Practice | 건전성예측관리 데이터세트 및 Python 실습"
 ---
 <!-- 맨 위 설정 부분은 title, subtitle 글자만 고치세요. 이 아래 본문은 자유롭게 고치면 됩니다. 문단 사이는 빈 줄 하나로 띄웁니다. -->
 
