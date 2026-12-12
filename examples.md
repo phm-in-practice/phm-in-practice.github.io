@@ -4,6 +4,7 @@ ref: examples
 permalink: /examples/
 title: PHM Examples
 subtitle: PHM 구현사례
+description: "공개 PHM 데이터세트 목록과 터빈발전기 윤활시스템의 데이터기반 및 전문가 기반 고장진단 구현사례, 실습 코드."
 ---
 <!-- 새 사례 추가: 사례 HTML 파일을 cases 폴더에 올린 뒤, 맨 아래에 "## [사례 제목](/cases/파일이름.html)" 한 줄과 설명 문단을 추가하면 됩니다. -->
 
