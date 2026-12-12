@@ -4,6 +4,7 @@ ref: about
 permalink: /about/
 title: About Us
 subtitle: 운영자 소개
+description: "PHM in Practice 공동 운영자 최주호, 김남호 교수의 연구 및 교육 활동 소개."
 ---
 <!-- 링크는 [보이는 글자](주소) 형식입니다. -->
 
