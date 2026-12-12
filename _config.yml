@@ -11,3 +11,5 @@ defaults:
       layout: default
 exclude:
   - README.md
+
+url: "https://phm-in-practice.github.io"
