@@ -4,6 +4,8 @@ ref: home
 permalink: /en/
 title: PHM in Practice
 subtitle: PHM implementations and practice code using real sensor data
+description: "Hands-on prognostics and health management (PHM) using real sensor datasets, Python and Google Colab code for anomaly detection, fault diagnosis and remaining useful life prediction."
+seo_title: "PHM in Practice | PHM Datasets, Python Code and Hands-on Examples"
 ---
 <!-- In the settings block at the top, change only the title and subtitle text. Edit the text below freely; leave one blank line between paragraphs. -->
 
