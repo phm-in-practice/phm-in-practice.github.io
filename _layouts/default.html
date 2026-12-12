@@ -21,8 +21,19 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.ref == "home" %}PHM in Practice{% else %}{{ page.title }} | PHM in Practice{% endif %}</title>
-<meta name="description" content="{{ page.subtitle | default: site.description | escape }}">
+{% assign seo_title = page.seo_title | default: page.title %}
+{% if page.ref != "home" %}{% assign seo_title = seo_title | append: " | PHM in Practice" %}{% endif %}
+{% assign seo_description = page.description | default: page.subtitle | default: site.description %}
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ seo_description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="ko" href="{% if ko %}{{ page.url | absolute_url }}{% else %}{{ alt_url | absolute_url }}{% endif %}">
+<link rel="alternate" hreflang="en" href="{% if ko %}{{ alt_url | absolute_url }}{% else %}{{ page.url | absolute_url }}{% endif %}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PHM in Practice">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta name="theme-color" content="#142c40">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
