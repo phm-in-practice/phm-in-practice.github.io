@@ -4,6 +4,7 @@ ref: examples
 permalink: /en/examples/
 title: PHM Examples
 subtitle: PHM implementation examples
+description: "Public PHM dataset catalog, turbine generator lubrication system anomaly detection and fault diagnosis examples, and practice notebooks."
 ---
 <!-- To add an example: upload its HTML file to the cases folder, then add a line "## [Example title](/cases/file-name.html)" and a description paragraph at the bottom. -->
 
