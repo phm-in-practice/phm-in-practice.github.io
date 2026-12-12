@@ -3,6 +3,7 @@ lang: en
 ref: book-datasets
 permalink: /en/book-datasets/
 title: PHM Datasets in the Textbook
+description: "Twelve textbook PHM datasets covering bearings, gears, motors, batteries, hydraulic systems, robots and turbofan engines, with implementation topics."
 ---
 
 | Dataset | Description | PHM Implementation |
