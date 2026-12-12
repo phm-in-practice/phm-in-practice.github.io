@@ -3,6 +3,7 @@ lang: en
 ref: book-contents
 permalink: /en/book-contents/
 title: Table of Contents
+description: "Nine-chapter PHM textbook contents, from signal processing and feature engineering to diagnosis, prognosis and time-series foundation models."
 ---
 
 ## Chapter 1. Introduction to PHM and Predictive Maintenance
