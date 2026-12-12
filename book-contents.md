@@ -3,6 +3,7 @@ lang: ko
 ref: book-contents
 permalink: /book-contents/
 title: 교재 목차
+description: "PHM 교재 9개 장의 목차: 신호처리, 특징공학, 이상감지, 고장진단, 고장예지 및 시계열 파운데이션 모델."
 ---
 
 ## 1장 건전성 예측관리와 예지정비
