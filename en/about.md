@@ -4,6 +4,7 @@ ref: about
 permalink: /en/about/
 title: About Us
 subtitle: Platform coordinators
+description: "Meet Joo Ho Choi and Nam-Ho Kim, the authors and operators of PHM in Practice."
 ---
 <!-- Links use the form [visible text](address). -->
 
