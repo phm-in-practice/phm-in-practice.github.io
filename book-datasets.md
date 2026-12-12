@@ -3,6 +3,7 @@ lang: ko
 ref: book-datasets
 permalink: /book-datasets/
 title: 교재에서 사용한 PHM 데이터세트
+description: "PHM 교재에서 사용한 12종 데이터세트의 개요 및 구현 내용: 베어링, 기어, 모터, 배터리, 유압시스템, 로봇 및 항공기 엔진."
 ---
 
 | 데이터세트 | 개요 | PHM 구현 내용 |
